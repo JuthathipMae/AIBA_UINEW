@@ -1,0 +1,3139 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light" data-color="indigo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AiBA Connect — ศูนย์รวมเครื่องมือ AI เพื่อทุกวัย | สถาบันการจัดการปัญญาภิวัฒน์ (PIM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — INSTITUTIONAL THEME + AiBA CONNECT
+       ========================================================================== */
+    :root {
+      --font-heading: 'Kanit', sans-serif;
+      --font-body: 'Sarabun', 'Kanit', sans-serif;
+
+      /* Primary Theme Palette (Default: Royal Indigo-Purple) */
+      --nav-bg: #5230BB;
+      --primary: #3b3fa0;
+      --primary-light: #5a60c8;
+      --primary-dark: #252870;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --footer-start: #252870;
+      --footer-end: #131440;
+
+      /* Light Surface & Text */
+      --bg: #eef0fb;
+      --surface: #ffffff;
+      --surface-soft: #f3f4fb;
+      --surface-tint: #eef0ff;
+      --surface-input: #fbfbfe;
+      --text-heading: #1e1f4b;
+      --text-body: #374151;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --border-soft: #e4e5f0;
+
+      /* Shadows */
+      --shadow-nav: 0 4px 18px rgba(30, 31, 75, 0.25);
+      --shadow-card: 0 2px 14px rgba(30, 31, 75, 0.08);
+      --shadow-card-hover: 0 12px 28px rgba(59, 63, 160, 0.16);
+      --shadow-stats: 0 8px 24px rgba(30, 31, 75, 0.11);
+      --shadow-cta: 0 10px 30px rgba(59, 63, 160, 0.25);
+
+      /* Category Accent Colors */
+      --cat-lab: #ea580c;
+      --cat-lab-bg: rgba(234, 88, 12, 0.12);
+      --cat-tool: #0284c7;
+      --cat-tool-bg: rgba(2, 132, 199, 0.12);
+      --cat-create: #e11d48;
+      --cat-create-bg: rgba(225, 29, 72, 0.12);
+      --cat-video: #7c3aed;
+      --cat-video-bg: rgba(124, 58, 237, 0.12);
+      --cat-ai: #0d9488;
+      --cat-ai-bg: rgba(13, 148, 136, 0.12);
+      --cat-safe: #be123c;
+      --cat-safe-bg: rgba(190, 18, 60, 0.12);
+      --cat-guide: #9333ea;
+      --cat-guide-bg: rgba(147, 51, 234, 0.12);
+
+      --nav-height: 64px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 18px;
+      --radius-pill: 999px;
+    }
+
+    /* Color Theme Presets */
+    [data-color="ocean"] {
+      --nav-bg: #1e40af;
+      --primary: #2563eb;
+      --primary-light: #3b82f6;
+      --primary-dark: #1e3a8a;
+      --accent: #f59e0b;
+      --footer-start: #1e3a8a;
+      --footer-end: #0f172a;
+    }
+
+    [data-color="emerald"] {
+      --nav-bg: #065f46;
+      --primary: #047857;
+      --primary-light: #10b981;
+      --primary-dark: #064e3b;
+      --accent: #f59e0b;
+      --footer-start: #064e3b;
+      --footer-end: #022c22;
+    }
+
+    [data-color="violet"] {
+      --nav-bg: #6d28d9;
+      --primary: #7c3aed;
+      --primary-light: #9333ea;
+      --primary-dark: #4c1d95;
+      --accent: #ff6b6b;
+      --footer-start: #3b1e54;
+      --footer-end: #161936;
+    }
+
+    /* Dark Mode Overrides */
+    [data-theme="dark"] {
+      --bg: #0f1225;
+      --surface: #181d38;
+      --surface-soft: #21274a;
+      --surface-tint: #252c54;
+      --surface-input: #141830;
+      --text-heading: #f8fafc;
+      --text-body: #e2e8f0;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.35);
+      --shadow-card-hover: 0 14px 30px rgba(0, 0, 0, 0.5);
+      --shadow-stats: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --cat-lab: #fb923c;
+      --cat-tool: #38bdf8;
+      --cat-create: #fb7185;
+      --cat-video: #a78bfa;
+      --cat-ai: #2dd4bf;
+      --cat-safe: #fda4af;
+      --cat-guide: #c084fc;
+    }
+
+    /* ==========================================================================
+       2. BASE & RESET
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--text-body);
+      line-height: 1.7;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: clip;
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      color: var(--text-heading);
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: 0.015em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: var(--font-heading);
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       3. FIXED TOP INSTITUTIONAL NAVBAR (PIM LOGO ONLY — NO WHITE BOX)
+       ========================================================================== */
+    .site-navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      min-height: var(--nav-height);
+      background: var(--nav-bg);
+      color: #ffffff;
+      box-shadow: var(--shadow-nav);
+      transition: background-color 0.28s ease;
+    }
+
+    .navbar-inner {
+      max-width: min(1600px, 98%);
+      margin: 0 auto;
+      min-height: var(--nav-height);
+      padding: 0.4rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    /* Brand: PIM Logo Only, Blended Directly on Navbar */
+    .navbar-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.58rem;
+      color: #ffffff;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    .navbar-pim-logo {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+      background: transparent;
+      border: none;
+      padding: 0;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.28));
+      transition: height 0.2s ease, transform 0.2s ease;
+    }
+
+    .navbar-brand:hover .navbar-pim-logo {
+      transform: scale(1.03);
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 0.36rem;
+      font-family: var(--font-heading);
+      white-space: nowrap;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .brand-org {
+      font-size: 0.84rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Desktop Nav Links */
+    .navbar-menu {
+      display: flex;
+      align-items: center;
+      gap: 0.16rem;
+      list-style: none;
+      margin-right: auto;
+      margin-left: 0.45rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .navbar-menu::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0.4rem 0.58rem;
+      border-radius: 8px;
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.9);
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      opacity: 0.9;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    .nav-link.active {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Navbar Right Controls */
+    .navbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    .nav-util-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.32rem;
+      height: 34px;
+      min-width: 34px;
+      padding: 0 0.68rem;
+      border-radius: 20px;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-util-btn:hover {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border-color: #ffffff;
+    }
+
+    .nav-util-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .nav-util-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .nav-divider-v {
+      width: 1px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.28);
+      margin: 0 0.1rem;
+    }
+
+    /* Hamburger Toggle */
+    .mobile-menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      transition: background 0.2s ease;
+    }
+
+    .mobile-menu-toggle:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      background: var(--primary-dark);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.85rem 1rem 1rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      max-height: calc(100vh - var(--nav-height));
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+      animation: slideDown 0.22s ease;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mobile-drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .mobile-drawer-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.2s ease;
+    }
+
+    .mobile-drawer-link:hover,
+    .mobile-drawer-link.active {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .mobile-drawer-link svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       4. FULL-WIDTH HERO BANNER CAROUSEL (3:1 HORIZONTAL BANNERS) + STATS PILL
+       ========================================================================== */
+    .carousel-wrapper {
+      margin-top: var(--nav-height);
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+      will-change: transform;
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .slide-bg-1 {
+      background: linear-gradient(90deg, #b8e1ff 0%, #6eb8ff 50%, #4b74f5 100%);
+    }
+
+    .slide-bg-2 {
+      background: linear-gradient(90deg, #1b1782 0%, #3b22b5 50%, #f55c8d 100%);
+    }
+
+    .slide-bg-3 {
+      background: linear-gradient(90deg, #003594 0%, #0077d6 50%, #00c4ff 100%);
+    }
+
+    [data-theme="dark"] .slide-bg-1,
+    [data-theme="dark"] .slide-bg-2,
+    [data-theme="dark"] .slide-bg-3 {
+      background: #141936;
+    }
+
+    .banner-slide-link {
+      display: block;
+      width: 100%;
+      max-width: 1680px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .banner-slide-img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 1;
+      max-height: 540px;
+      object-fit: contain;
+      display: block;
+      transition: filter 0.28s ease;
+    }
+
+    [data-theme="dark"] .banner-slide-img {
+      filter: brightness(0.95) contrast(1.02);
+    }
+
+    /* Carousel Arrows & Dots */
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 6;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(19, 24, 54, 0.45);
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .carousel-arrow:hover {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--primary-dark);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .carousel-arrow.prev { left: 16px; }
+    .carousel-arrow.next { right: 16px; }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.34rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: rgba(19, 24, 54, 0.46);
+      backdrop-filter: blur(6px);
+    }
+
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      transition: width 0.28s ease, background-color 0.28s ease;
+    }
+
+    .carousel-dot.active {
+      width: 28px;
+      background: #fde68a;
+      border-color: #fde68a;
+    }
+
+    /* Overlapping Floating Stats Pill */
+    .stats-section {
+      position: relative;
+      z-index: 10;
+      padding: 0 1rem;
+      margin: -20px auto 0;
+    }
+
+    .stats-pill {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      padding: 0.9rem 1.75rem;
+      box-shadow: var(--shadow-stats);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 0.75rem;
+      transition: background-color 0.28s ease, border-color 0.28s ease;
+    }
+
+    .stat-item {
+      text-align: center;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    [data-theme="dark"] .stat-number {
+      color: #a5b4fc;
+    }
+
+    .stat-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .stat-divider {
+      width: 1px;
+      height: 36px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       5. MAIN CONTENT AREA — 2-COLUMN LAYOUT (SIDEBAR + CONTENT CARDS)
+       ========================================================================== */
+    .content-area {
+      max-width: min(1540px, 96%);
+      margin: 0 auto;
+      padding: 2.1rem 1rem 1.5rem;
+    }
+
+    /* Top Heading + Live Search Bar Row */
+    .section-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .section-heading {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-heading);
+    }
+
+    .section-heading-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--surface-tint);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .section-heading-icon {
+      color: #a5b4fc;
+    }
+
+    .search-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 0.35rem 0.55rem 0.35rem 1rem;
+      width: min(400px, 100%);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-bar-wrap:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 63, 160, 0.14);
+    }
+
+    .search-bar-wrap svg {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-heading);
+      outline: none;
+      padding: 0.25rem 0.2rem;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-clear-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .search-clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .search-clear-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* 2-Column Grid */
+    .home-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 1.65rem;
+      align-items: start;
+    }
+
+    /* Left Sticky Sidebar */
+    .sidebar-col {
+      position: sticky;
+      top: calc(var(--nav-height) + 18px);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .side-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 0.7rem;
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.28s ease;
+    }
+
+    .side-title {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-heading);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      padding: 0 0.55rem 0.75rem;
+      margin-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .side-title svg {
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .side-title svg {
+      color: #a5b4fc;
+    }
+
+    .side-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.24rem;
+    }
+
+    .side-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.52rem 0.72rem;
+      border-radius: 9px;
+      font-family: var(--font-heading);
+      font-size: 0.87rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .side-nav-link-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    .side-nav-link-main svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .side-nav-link-main span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .side-count {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.1rem 0.48rem;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .side-nav-link:hover {
+      background: var(--surface-soft);
+      color: var(--primary);
+    }
+
+    [data-theme="dark"] .side-nav-link:hover {
+      color: #c7d2fe;
+    }
+
+    .side-nav-link.active {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .side-nav-link.active .side-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* Sidebar Compact Helper Box */
+    .side-helper-card {
+      background: linear-gradient(145deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .side-helper-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-heading);
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fde68a;
+      margin-bottom: 0.6rem;
+    }
+
+    .side-helper-card h4 {
+      color: #ffffff;
+      font-size: 0.98rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .side-helper-card p {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.55;
+      margin-bottom: 0.8rem;
+    }
+
+    .side-helper-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      width: 100%;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-family: var(--font-heading);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .side-helper-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Right Main Panel */
+    .main-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      min-width: 0;
+    }
+
+    .category-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 1.55rem;
+      box-shadow: var(--shadow-card);
+      scroll-margin-top: calc(var(--nav-height) + 18px);
+      transition: background-color 0.28s ease;
+    }
+
+    .category-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1.5px solid var(--border-soft);
+    }
+
+    .category-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .category-badge-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--cat-bg, var(--surface-tint));
+      color: var(--cat-accent, var(--primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .category-header-left h2 {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    [data-theme="dark"] .category-header-left h2 {
+      color: #c7d2fe;
+    }
+
+    .category-header-left p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    .category-count-pill {
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.28rem 0.78rem;
+      border-radius: var(--radius-pill);
+      background: var(--cat-bg, var(--surface-tint));
+      color: var(--cat-accent, var(--primary));
+    }
+
+    /* Tool Cards Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+    }
+
+    .tool-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--cat-accent, var(--primary));
+    }
+
+    .tool-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--surface-tint);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .tool-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .tool-card:hover .tool-thumb img {
+      transform: scale(1.04);
+    }
+
+    .tool-thumb-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 0.22rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.93);
+      color: #1e1f4b;
+      font-family: var(--font-heading);
+      font-size: 0.74rem;
+      font-weight: 600;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .tool-thumb-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cat-accent, var(--primary));
+    }
+
+    .tool-body {
+      padding: 1rem 1.05rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .tool-title {
+      font-family: var(--font-heading);
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: var(--text-heading);
+      margin-bottom: 0.4rem;
+    }
+
+    .tool-desc {
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+      line-height: 1.58;
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+
+    .tool-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      width: 100%;
+      padding: 0.58rem 1rem;
+      border-radius: 10px;
+      background: var(--surface-tint);
+      color: var(--primary);
+      border: 1.5px solid transparent;
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    [data-theme="dark"] .tool-cta {
+      color: #c7d2fe;
+      border-color: rgba(165, 180, 252, 0.2);
+    }
+
+    .tool-card:hover .tool-cta,
+    .tool-cta:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Guide 4-Steps Section */
+    .guide-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .guide-step-card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .guide-step-card:hover {
+      border-color: var(--cat-guide);
+      transform: translateY(-2px);
+    }
+
+    .step-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .step-pill {
+      font-family: var(--font-heading);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: var(--cat-guide-bg);
+      color: var(--cat-guide);
+    }
+
+    .step-icon-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-heading);
+    }
+
+    .step-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Empty Search State */
+    .empty-search-card {
+      display: none;
+      text-align: center;
+      background: var(--surface);
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 1.5rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .empty-search-card.visible {
+      display: block;
+    }
+
+    .empty-search-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .empty-search-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .btn-reset-search {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.25rem;
+      border-radius: var(--radius-pill);
+      background: var(--primary);
+      color: #ffffff;
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       6. BOTTOM FULL-WIDTH CTA STRIP
+       ========================================================================== */
+    .cta-strip-section {
+      max-width: min(1540px, 96%);
+      margin: 1rem auto 2.8rem;
+      padding: 0 1rem;
+    }
+
+    .cta-strip-inner {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary) 60%, var(--primary-light));
+      border-radius: var(--radius-xl);
+      padding: 1.6rem 2rem;
+      box-shadow: var(--shadow-cta);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      color: #ffffff;
+    }
+
+    .cta-strip-left {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .cta-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cta-strip-left h3 {
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .cta-strip-left p {
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 0.9rem;
+    }
+
+    .cta-strip-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .cta-strip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.45rem;
+      border-radius: 24px;
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-family: var(--font-heading);
+      font-size: 0.92rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .cta-strip-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .cta-strip-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.68rem 1.25rem;
+      border-radius: 24px;
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .cta-strip-btn-outline:hover {
+      background: #ffffff;
+      color: var(--primary-dark);
+    }
+
+    /* ==========================================================================
+       7. INSTITUTIONAL FOOTER
+       ========================================================================== */
+    .site-footer {
+      background: linear-gradient(135deg, var(--footer-start) 0%, var(--footer-end) 100%);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 2.6rem 1.25rem 1.5rem;
+    }
+
+    .footer-container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.1fr 0.75fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .footer-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .footer-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 0.3rem 0.55rem;
+      border-radius: 10px;
+    }
+
+    .footer-logo-badge img {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .footer-title {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
+    }
+
+    .footer-subtitle {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.65;
+    }
+
+    .footer-contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.45rem;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .footer-contact-item svg {
+      width: 17px;
+      height: 17px;
+      color: #fde68a;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .footer-contact-item a:hover {
+      color: #fde68a;
+      text-decoration: underline;
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-social-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    }
+
+    .footer-social-btn:hover {
+      background: #fde68a;
+      color: #1e1f4b;
+      border-color: #fde68a;
+      transform: translateY(-2px);
+    }
+
+    .footer-hr {
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      margin: 1.8rem 0 1.15rem;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .footer-verify-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-heading);
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .footer-verify-link svg {
+      color: #fde68a;
+    }
+
+    .footer-verify-link:hover {
+      color: #fde68a;
+    }
+
+    .footer-copyright {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.48);
+    }
+
+    /* ==========================================================================
+       8. FLOATING BOTTOM-RIGHT UTILITY CLUSTER
+       ========================================================================== */
+    .floating-cluster {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 950;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .fab-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(30, 31, 75, 0.26);
+      transition: transform 0.2s ease, opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .fab-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .fab-top {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .fab-top.visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    [data-theme="dark"] .fab-top {
+      color: #c7d2fe;
+    }
+
+    .fab-palette {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+      color: #ffffff;
+    }
+
+    /* Theme Color Popover Panel */
+    .theme-popover {
+      position: fixed;
+      right: 20px;
+      bottom: 78px;
+      z-index: 960;
+      width: 245px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem;
+      box-shadow: 0 14px 36px rgba(15, 18, 37, 0.24);
+      display: none;
+    }
+
+    .theme-popover.open {
+      display: block;
+      animation: slideDown 0.18s ease;
+    }
+
+    .theme-popover-title {
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-heading);
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .theme-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .theme-swatch {
+      height: 36px;
+      border-radius: 10px;
+      border: 2.5px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-swatch:hover {
+      transform: scale(1.06);
+    }
+
+    .theme-swatch.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+    }
+
+    .theme-mode-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+
+    .theme-mode-btn {
+      padding: 0.42rem 0.6rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-heading);
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    .theme-mode-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       9. RESPONSIVE BREAKPOINTS (DESKTOP, IPAD/TABLET, MOBILE PORTRAIT & LANDSCAPE)
+       ========================================================================== */
+    @media (max-width: 1320px) {
+      .nav-link {
+        padding: 0.36rem 0.46rem;
+        font-size: 0.81rem;
+      }
+      .brand-org {
+        display: none;
+      }
+    }
+
+    @media (max-width: 1160px) {
+      .navbar-menu {
+        display: none;
+      }
+      .mobile-menu-toggle {
+        display: inline-flex;
+      }
+      .tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .guide-steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .navbar-pim-logo {
+        height: 36px;
+      }
+      .carousel-dots {
+        bottom: 14px;
+      }
+      .stats-section {
+        margin-top: -12px;
+      }
+      .home-layout {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+      .sidebar-col {
+        position: static;
+      }
+      .side-helper-card {
+        display: none;
+      }
+      .side-nav-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 0.25rem;
+        gap: 0.5rem;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .side-nav-list::-webkit-scrollbar {
+        display: none;
+      }
+      .side-nav-link {
+        border: 1.5px solid var(--border);
+        border-radius: 20px;
+        padding: 0.42rem 0.85rem;
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+      .side-nav-link.active {
+        border-color: var(--primary);
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --nav-height: 58px;
+      }
+      .navbar-inner {
+        padding: 0.35rem 0.65rem;
+        gap: 0.4rem;
+      }
+      .navbar-pim-logo {
+        height: 32px;
+      }
+      .brand-title {
+        font-size: 0.96rem;
+      }
+      .nav-util-btn {
+        height: 32px;
+        min-width: 32px;
+        padding: 0 0.52rem;
+        font-size: 0.78rem;
+      }
+      .theme-label-text,
+      .nav-divider-v {
+        display: none;
+      }
+      .carousel-arrow {
+        width: 32px;
+        height: 32px;
+      }
+      .carousel-arrow svg {
+        width: 16px;
+        height: 16px;
+      }
+      .carousel-arrow.prev { left: 8px; }
+      .carousel-arrow.next { right: 8px; }
+      .carousel-dots {
+        bottom: 6px;
+        padding: 0.22rem 0.48rem;
+        gap: 0.35rem;
+      }
+      .carousel-dot {
+        width: 7px;
+        height: 7px;
+      }
+      .carousel-dot.active {
+        width: 20px;
+      }
+      /* Keep stats pill cleanly below banner on narrow mobile */
+      .stats-section {
+        margin: 12px auto 0;
+        padding: 0 0.75rem;
+      }
+      .stats-pill {
+        border-radius: 16px;
+        padding: 0.8rem 0.65rem;
+        gap: 0.4rem;
+      }
+      .stat-divider {
+        display: none;
+      }
+      .stat-number {
+        font-size: 1.15rem;
+      }
+      .stat-label {
+        font-size: 0.72rem;
+      }
+      .content-area {
+        padding: 1.4rem 0.75rem 1.25rem;
+      }
+      .category-panel {
+        padding: 1.15rem;
+      }
+      .tools-grid,
+      .guide-steps-grid,
+      .mobile-drawer-grid {
+        grid-template-columns: 1fr;
+      }
+      .cta-strip-inner {
+        padding: 1.35rem 1.25rem;
+      }
+      .floating-cluster {
+        right: 12px;
+        bottom: 14px;
+      }
+      .theme-popover {
+        right: 12px;
+        bottom: 68px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .navbar-pim-logo {
+        height: 28px;
+      }
+      .brand-title {
+        font-size: 0.9rem;
+      }
+      .nav-util-btn {
+        height: 30px;
+        min-width: 30px;
+        padding: 0 0.42rem;
+        font-size: 0.74rem;
+      }
+      .mobile-menu-toggle {
+        width: 34px;
+        height: 34px;
+      }
+    }
+
+    /* Mobile Landscape Optimization */
+    @media (max-height: 500px) and (orientation: landscape) {
+      :root {
+        --nav-height: 52px;
+      }
+      .navbar-pim-logo {
+        height: 30px;
+      }
+      .banner-slide-img {
+        max-height: 68vh;
+      }
+      .stats-section {
+        margin-top: 10px;
+      }
+    }
+  </style>
+
+  <!-- Dual-Path Smart Image Fallback Helper (works from root ./AIBA_UIFIXMA/ AND from NEWUI/ ../AIBA_UIFIXMA/) -->
+  <script>
+    window.handleImgError = function (img, label, accentHex, kind) {
+      if (!img) return;
+      var rawSrc = img.getAttribute('src') || '';
+      if (!img.dataset.pathRetried) {
+        if (rawSrc.indexOf('./AIBA_UIFIXMA/') === 0) {
+          img.dataset.pathRetried = '1';
+          img.setAttribute('src', '../AIBA_UIFIXMA/' + rawSrc.slice('./AIBA_UIFIXMA/'.length));
+          return;
+        }
+        if (rawSrc.indexOf('../AIBA_UIFIXMA/') === 0) {
+          img.dataset.pathRetried = '1';
+          img.setAttribute('src', './AIBA_UIFIXMA/' + rawSrc.slice('../AIBA_UIFIXMA/'.length));
+          return;
+        }
+      }
+
+      img.onerror = null;
+      var safeLabel = String(label || 'AiBA Connect').replace(/[&<>"']/g, function (ch) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+      });
+      var color = accentHex || '#3b3fa0';
+      var isBanner = kind === 'banner';
+      var isLogo = kind === 'logo';
+      var w = isBanner ? 1200 : (isLogo ? 160 : 600);
+      var h = isBanner ? 400 : (isLogo ? 120 : 600);
+      var cx = w / 2;
+      var cy = isBanner ? 155 : (isLogo ? 55 : 245);
+      var titleY = isBanner ? 245 : (isLogo ? 96 : 368);
+      var subY = isBanner ? 290 : 406;
+      var svg =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' +
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0%" stop-color="' + color + '" stop-opacity="0.22"/>' +
+        '<stop offset="100%" stop-color="#5230BB" stop-opacity="0.34"/>' +
+        '</linearGradient></defs>' +
+        '<rect width="' + w + '" height="' + h + '" rx="' + (isLogo ? 18 : 0) + '" fill="url(#g)"/>' +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="' + (isLogo ? 26 : 64) + '" fill="' + color + '" fill-opacity="0.24"/>' +
+        '<text x="' + cx + '" y="' + titleY + '" text-anchor="middle" font-family="Kanit,sans-serif" font-size="' + (isBanner ? 36 : (isLogo ? 22 : 28)) + '" font-weight="600" fill="#1e1f4b">' + safeLabel + '</text>' +
+        (isLogo ? '' : '<text x="' + cx + '" y="' + subY + '" text-anchor="middle" font-family="Kanit,sans-serif" font-size="' + (isBanner ? 20 : 18) + '" fill="#4b5563">AiBA Connect · PIM</text>') +
+        '</svg>';
+      img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    };
+  </script>
+</head>
+<body id="top">
+
+  <!-- ========================================================================
+       1. FIXED TOP NAVBAR (PIM LOGO ONLY — NO WHITE BOX)
+       ======================================================================== -->
+  <header class="site-navbar">
+    <nav class="navbar-inner" aria-label="เมนูหลัก">
+      <!-- Brand: PIM Logo Only, Blended Directly on Navbar -->
+      <a href="index.html" class="navbar-brand" aria-label="AiBA Connect หน้าหลัก">
+        <img
+          src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/pim-logo.png"
+          alt="โลโก้สถาบันการจัดการปัญญาภิวัฒน์ PIM"
+          class="navbar-pim-logo"
+          onerror="handleImgError(this, 'PIM', '#047857', 'logo')"
+        />
+        <span class="brand-text-wrap">
+          <span class="brand-title">AiBA Connect</span>
+          <span class="brand-org">| ศูนย์ AiBA</span>
+        </span>
+      </a>
+
+      <!-- Main Navigation Menu (Home + AiBA Connect + Tool Categories) -->
+      <ul class="navbar-menu" id="desktopNavMenu">
+        <li>
+          <a href="index.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>หน้าหลัก</span>
+          </a>
+        </li>
+        <li>
+          <a href="aiba-connect.html" class="nav-link active" aria-current="page" data-nav-target="top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+            <span>AiBA Connect</span>
+          </a>
+        </li>
+        <li>
+          <a href="#cat-lab" class="nav-link" data-nav-target="cat-lab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            <span>ฝึกฝนทักษะ AI</span>
+          </a>
+        </li>
+        <li>
+          <a href="#cat-tool" class="nav-link" data-nav-target="cat-tool">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <span>เครื่องมือช่วยงาน</span>
+          </a>
+        </li>
+        <li>
+          <a href="#cat-create" class="nav-link" data-nav-target="cat-create">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+            <span>สร้างสรรค์</span>
+          </a>
+        </li>
+        <li>
+          <a href="#cat-video" class="nav-link" data-nav-target="cat-video">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 12h18"/><path d="M17 3v18"/></svg>
+            <span>วิดีโอ</span>
+          </a>
+        </li>
+        <li>
+          <a href="#cat-ai" class="nav-link" data-nav-target="cat-ai">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+            <span>ผู้ช่วย AI</span>
+          </a>
+        </li>
+        <li>
+          <a href="#cat-safe" class="nav-link" data-nav-target="cat-safe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+            <span>ปลอดภัย</span>
+          </a>
+        </li>
+        <li>
+          <a href="#cat-guide" class="nav-link" data-nav-target="cat-guide">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+            <span>วิธีใช้งาน</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Right Accessibility & Theme Controls -->
+      <div class="navbar-controls">
+        <button type="button" class="nav-util-btn" id="fontDecBtn" title="ลดขนาดตัวอักษร" aria-label="ลดขนาดตัวอักษร">A-</button>
+        <button type="button" class="nav-util-btn" id="fontIncBtn" title="เพิ่มขนาดตัวอักษร" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
+        <span class="nav-divider-v" aria-hidden="true"></span>
+        <button type="button" class="nav-util-btn" id="themeToggleBtn" title="สลับโหมดมืด/สว่าง" aria-label="สลับโหมดมืดหรือสว่าง">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <span id="themeText" class="theme-label-text">มืด</span>
+        </button>
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="เปิดหรือปิดเมนูนำทาง">
+          <svg id="hamburgerIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Responsive Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-label="เมนูนำทางบนมือถือ">
+      <div class="mobile-drawer-grid">
+        <a href="index.html" class="mobile-drawer-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>หน้าหลัก</span>
+        </a>
+        <a href="aiba-connect.html" class="mobile-drawer-link active" data-nav-target="top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+          <span>AiBA Connect</span>
+        </a>
+        <a href="#cat-lab" class="mobile-drawer-link" data-nav-target="cat-lab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          <span>ฝึกฝนทักษะ AI</span>
+        </a>
+        <a href="#cat-tool" class="mobile-drawer-link" data-nav-target="cat-tool">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span>เครื่องมือช่วยงาน</span>
+        </a>
+        <a href="#cat-create" class="mobile-drawer-link" data-nav-target="cat-create">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          <span>สร้างสรรค์</span>
+        </a>
+        <a href="#cat-video" class="mobile-drawer-link" data-nav-target="cat-video">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 12h18"/><path d="M17 3v18"/></svg>
+          <span>วิดีโอ</span>
+        </a>
+        <a href="#cat-ai" class="mobile-drawer-link" data-nav-target="cat-ai">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+          <span>ผู้ช่วย AI</span>
+        </a>
+        <a href="#cat-safe" class="mobile-drawer-link" data-nav-target="cat-safe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+          <span>ปลอดภัย</span>
+        </a>
+        <a href="#cat-guide" class="mobile-drawer-link" data-nav-target="cat-guide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          <span>วิธีใช้งาน</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. HERO BANNER CAROUSEL (3 TOPIC BANNERS) + STATS PILL
+       ======================================================================== -->
+  <section class="carousel-wrapper" id="heroCarousel" aria-label="แบนเนอร์แนะนำ AiBA Connect">
+    <div class="carousel-track" id="carouselTrack">
+
+      <!-- Slide 1: รู้จักกับ AiBA Connect -->
+      <div class="carousel-slide slide-bg-1">
+        <a href="#tools-catalog" class="banner-slide-link" aria-label="รู้จักกับ AiBA Connect และเลือกเครื่องมือ">
+          <img
+            src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/banner_รู้จักกับ AiBA .png"
+            alt="รู้จักกับ AiBA Connect ผู้ช่วยเชื่อมต่อ AI ให้เป็นเรื่องง่ายสำหรับทุกคน"
+            class="banner-slide-img"
+            onerror="handleImgError(this, 'รู้จักกับ AiBA Connect', '#3b3fa0', 'banner')"
+          />
+        </a>
+      </div>
+
+      <!-- Slide 2: ซ้อมเขียน AI สร้างสรรค์ผลงาน -->
+      <div class="carousel-slide slide-bg-2">
+        <a href="#cat-lab" class="banner-slide-link" aria-label="ซ้อมเขียนคำสั่งใน AiBA Prompt Lab และสร้างสรรค์ผลงาน">
+          <img
+            src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/banner_ซ้อมเขียน AI สร้างสรรค์ผลงาน.png"
+            alt="ซ้อมเขียนคำสั่งใน AiBA Prompt Lab ต่อยอดสู่งานภาพ โปสเตอร์ และคลิปวิดีโอ"
+            class="banner-slide-img"
+            onerror="handleImgError(this, 'ซ้อมเขียน AI สร้างสรรค์ผลงาน', '#5b21b6', 'banner')"
+          />
+        </a>
+      </div>
+
+      <!-- Slide 3: รู้ทันภัย AI ปลอดภัยทุกวัย -->
+      <div class="carousel-slide slide-bg-3">
+        <a href="#cat-safe" class="banner-slide-link" aria-label="รู้ทันสัญญาณเตือนภัยและเครื่องมือความปลอดภัย">
+          <img
+            src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/banner_รู้ทันภัย AI ปลอดภัยทุกวัย.png"
+            alt="รู้ทันสัญญาณเตือนภัย เช็กก่อนเชื่อ พร้อมแนวทางใช้งาน AI อย่างปลอดภัยทุกวัย"
+            class="banner-slide-img"
+            onerror="handleImgError(this, 'รู้ทันภัย AI ปลอดภัยทุกวัย', '#0284c7', 'banner')"
+          />
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Carousel Controls -->
+    <button type="button" class="carousel-arrow prev" id="carouselPrev" aria-label="สไลด์ก่อนหน้า">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <button type="button" class="carousel-arrow next" id="carouselNext" aria-label="สไลด์ถัดไป">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+
+    <!-- Carousel Dots -->
+    <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="เลือกสไลด์แบนเนอร์">
+      <button type="button" class="carousel-dot active" data-slide="0" role="tab" aria-selected="true" aria-label="สไลด์ที่ 1: รู้จักกับ AiBA Connect"></button>
+      <button type="button" class="carousel-dot" data-slide="1" role="tab" aria-selected="false" aria-label="สไลด์ที่ 2: ซ้อมเขียน AI สร้างสรรค์ผลงาน"></button>
+      <button type="button" class="carousel-dot" data-slide="2" role="tab" aria-selected="false" aria-label="สไลด์ที่ 3: รู้ทันภัย AI ปลอดภัยทุกวัย"></button>
+    </div>
+  </section>
+
+  <!-- Overlapping Stats Pill -->
+  <section class="stats-section" aria-label="สรุปข้อมูลเครื่องมือ AiBA Connect">
+    <div class="stats-pill">
+      <div class="stat-item">
+        <div class="stat-number">13</div>
+        <div class="stat-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+          <span>เครื่องมือ AI พร้อมใช้งาน</span>
+        </div>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat-item">
+        <div class="stat-number">7</div>
+        <div class="stat-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>หมวดหมู่ครบทุกการใช้งาน</span>
+        </div>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat-item">
+        <div class="stat-number">4 ขั้นตอน</div>
+        <div class="stat-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>ใช้งานง่าย ปลอดภัยทุกวัย</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. MAIN CONTENT AREA — 2-COLUMN STRUCTURE (SIDEBAR + TOOL CARDS)
+       ======================================================================== -->
+  <main class="content-area" id="tools-catalog">
+    <!-- Top Section Title + Live Search -->
+    <div class="section-top-bar">
+      <h1 class="section-heading">
+        <span class="section-heading-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+        </span>
+        <span>บริการและเครื่องมือ AI ของศูนย์ AiBA</span>
+      </h1>
+
+      <div class="search-bar-wrap" role="search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input
+          type="search"
+          id="toolSearchInput"
+          class="search-input"
+          placeholder="ค้นหาเครื่องมือ เช่น สร้างภาพ, วิดีโอ, โปสเตอร์..."
+          aria-label="ค้นหาเครื่องมือที่ต้องการ"
+        />
+        <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="ล้างคำค้นหา">✕</button>
+      </div>
+    </div>
+
+    <div class="home-layout">
+      <!-- Left Sidebar Navigation -->
+      <aside class="sidebar-col" aria-label="หมวดหมู่เครื่องมือทั้งหมด">
+        <div class="side-card">
+          <div class="side-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+            <span>หมวดหมู่เครื่องมือ AiBA</span>
+          </div>
+
+          <nav class="side-nav-list" id="sidebarNav">
+            <a href="#tools-catalog" class="side-nav-link active" data-side-target="all">
+              <span class="side-nav-link-main">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                <span>เครื่องมือทั้งหมด</span>
+              </span>
+              <span class="side-count">13</span>
+            </a>
+
+            <a href="#cat-lab" class="side-nav-link" data-side-target="cat-lab">
+              <span class="side-nav-link-main">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                <span>ฝึกฝนทักษะการใช้งาน AI</span>
+              </span>
+              <span class="side-count">1</span>
+            </a>
+
+            <a href="#cat-tool" class="side-nav-link" data-side-target="cat-tool">
+              <span class="side-nav-link-main">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                <span>เครื่องมือช่วยงาน</span>
+              </span>
+              <span class="side-count">2</span>
+            </a>
+
+            <a href="#cat-create" class="side-nav-link" data-side-target="cat-create">
+              <span class="side-nav-link-main">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                <span>สร้างสรรค์</span>
+              </span>
+              <span class="side-count">3</span>
+            </a>
+
+            <a href="#cat-video" class="side-nav-link" data-side-target="cat-video">
+              <span class="side-nav-link-main">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 12h18"/><path d="M17 3v18"/></svg>
+                <span>วิดีโอ</span>
+              </span>
+              <span class="side-count">2</span>
+            </a>
+
+            <a href="#cat-ai" class="side-nav-link" data-side-target="cat-ai">
+              <span class="side-nav-link-main">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+                <span>ผู้ช่วย AI</span>
+              </span>
+              <span class="side-count">3</span>
+            </a>
+
+            <a href="#cat-safe" class="side-nav-link" data-side-target="cat-safe">
+              <span class="side-nav-link-main">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+                <span>ปลอดภัย</span>
+              </span>
+              <span class="side-count">2</span>
+            </a>
+
+            <a href="#cat-guide" class="side-nav-link" data-side-target="cat-guide">
+              <span class="side-nav-link-main">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+                <span>วิธีใช้งาน (4 ขั้นตอน)</span>
+              </span>
+              <span class="side-count">คู่มือ</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Compact Institutional Info Card -->
+        <div class="side-helper-card">
+          <span class="side-helper-badge">★ ศูนย์ AiBA · PIM</span>
+          <h4>อยากรู้จัก AiBA Connect เพิ่มเติม?</h4>
+          <p>อ่านภาพรวม จุดเด่น แนวทางความปลอดภัย และตัวอย่างการใช้งานจริงได้ที่หน้าหลัก</p>
+          <a href="index.html" class="side-helper-btn">
+            <span>กลับไปหน้าหลัก</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Right Main Content Area: All 7 Categories & 13 Tools -->
+      <div class="main-panel">
+
+        <!-- Empty Search State -->
+        <div class="empty-search-card" id="emptySearchState" role="status" aria-live="polite">
+          <h3>ไม่พบเครื่องมือที่ตรงกับคำค้นหา</h3>
+          <p>ลองใช้คำค้นอื่น เช่น สร้างภาพ, วิดีโอ, โปสเตอร์, GEM หรือ หลอกลวง</p>
+          <button type="button" class="btn-reset-search" id="resetSearchBtn">แสดงเครื่องมือทั้งหมด</button>
+        </div>
+
+        <!-- ================================================================
+             CATEGORY 1: ฝึกฝนทักษะการใช้งาน AI (1 Tool)
+             ================================================================ -->
+        <section id="cat-lab" class="category-panel" style="--cat-accent: var(--cat-lab); --cat-bg: var(--cat-lab-bg);">
+          <div class="category-panel-header">
+            <div class="category-header-left">
+              <div class="category-badge-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              </div>
+              <div>
+                <h2>ฝึกฝนทักษะการใช้งาน AI</h2>
+                <p>สนามซ้อมเขียนคำสั่งด้วยตัวเอง</p>
+              </div>
+            </div>
+            <span class="category-count-pill">1 เครื่องมือ</span>
+          </div>
+
+          <div class="tools-grid">
+            <!-- Tool #1: AiBA Prompt Lab -->
+            <article class="tool-card" data-search="AiBA Prompt Lab เครื่องมือฝึกเขียนคำสั่ง AI ลองเขียนเอง ดูผล ปรับจนเก่ง ฝึกฝน ทักษะ">
+              <div class="tool-thumb">
+                <img
+                  src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/ฝึกฝนทักษะการใช้งาน AI.jpg"
+                  alt="AiBA Prompt Lab"
+                  loading="lazy"
+                  onerror="handleImgError(this, 'AiBA Prompt Lab', '#ea580c')"
+                />
+                <span class="tool-thumb-badge"><span class="tool-thumb-dot"></span>ฝึกฝนทักษะ AI</span>
+              </div>
+              <div class="tool-body">
+                <h3 class="tool-title">AiBA Prompt Lab</h3>
+                <p class="tool-desc">เครื่องมือฝึกเขียนคำสั่ง AI ลองเขียนเอง ดูผล ปรับจนเก่ง</p>
+                <a href="../AIBA_UIFIXMA/AiBA Prompt Lab.html" class="tool-cta">
+                  <span>เปิดเครื่องมือ</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             CATEGORY 2: เครื่องมือช่วยงาน (2 Tools)
+             ================================================================ -->
+        <section id="cat-tool" class="category-panel" style="--cat-accent: var(--cat-tool); --cat-bg: var(--cat-tool-bg);">
+          <div class="category-panel-header">
+            <div class="category-header-left">
+              <div class="category-badge-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </div>
+              <div>
+                <h2>เครื่องมือช่วยงาน</h2>
+                <p>ตัวช่วยเล็ก ๆ ที่ใช้บ่อย</p>
+              </div>
+            </div>
+            <span class="category-count-pill">2 เครื่องมือ</span>
+          </div>
+
+          <div class="tools-grid">
+            <!-- Tool #2: ET QR Code Generator -->
+            <article class="tool-card" data-search="ET QR Code Generator เครื่องมือสร้าง QR Code จากลิงก์หรือข้อความ ดาวน์โหลดไปใช้ได้ทันที เครื่องมือช่วยงาน">
+              <div class="tool-thumb">
+                <img
+                  src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/ET QR Code Generator.jpg"
+                  alt="ET QR Code Generator"
+                  loading="lazy"
+                  onerror="handleImgError(this, 'QR Code Generator', '#0284c7')"
+                />
+                <span class="tool-thumb-badge"><span class="tool-thumb-dot"></span>เครื่องมือช่วยงาน</span>
+              </div>
+              <div class="tool-body">
+                <h3 class="tool-title">ET QR Code Generator</h3>
+                <p class="tool-desc">เครื่องมือสร้าง QR Code จากลิงก์หรือข้อความ ดาวน์โหลดไปใช้ได้ทันที</p>
+                <a href="https://qr-code-generator-nu-drab.vercel.app/" target="_blank" rel="noopener" class="tool-cta">
+                  <span>เปิดเครื่องมือ</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Tool #3: WebSparks -->
+            <article class="tool-card" data-search="WebSparks เปลี่ยนความคิดเป็นระบบที่ต้องการ บอกสิ่งที่อยากได้ แล้วให้ AI ช่วยสร้างเว็บหรือเครื่องมือให้ เครื่องมือช่วยงาน">
+              <div class="tool-thumb">
+                <img
+                  src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/WebSparks.jpg"
+                  alt="WebSparks"
+                  loading="lazy"
+                  onerror="handleImgError(this, 'WebSparks', '#0284c7')"
+                />
+                <span class="tool-thumb-badge"><span class="tool-thumb-dot"></span>เครื่องมือช่วยงาน</span>
+              </div>
+              <div class="tool-body">
+                <h3 class="tool-title">WebSparks</h3>
+                <p class="tool-desc">เปลี่ยนความคิดเป็นระบบที่ต้องการ บอกสิ่งที่อยากได้ แล้วให้ AI ช่วยสร้างเว็บหรือเครื่องมือให้</p>
+                <a href="../AIBA_UIFIXMA/WebSparks.html" class="tool-cta">
+                  <span>เปิดเครื่องมือ</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             CATEGORY 3: สร้างสรรค์ (3 Tools)
+             ================================================================ -->
+        <section id="cat-create" class="category-panel" style="--cat-accent: var(--cat-create); --cat-bg: var(--cat-create-bg);">
+          <div class="category-panel-header">
+            <div class="category-header-left">
+              <div class="category-badge-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+              </div>
+              <div>
+                <h2>สร้างสรรค์</h2>
+                <p>ภาพ โปสเตอร์ การ์ดอวยพร</p>
+              </div>
+            </div>
+            <span class="category-count-pill">3 เครื่องมือ</span>
+          </div>
+
+          <div class="tools-grid">
+            <!-- Tool #4: สร้างภาพด้วย AI -->
+            <article class="tool-card" data-search="สร้างภาพด้วย AI ตอบคำถามทีละข้อ แล้วรับ Prompt สำหรับให้ AI สร้างภาพ พร้อมคลังคำสั่งพิเศษ สร้างสรรค์">
+              <div class="tool-thumb">
+                <img
+                  src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/สร้างภาพด้วย AI.jpg"
+                  alt="สร้างภาพด้วย AI"
+                  loading="lazy"
+                  onerror="handleImgError(this, 'สร้างภาพด้วย AI', '#e11d48')"
+                />
+                <span class="tool-thumb-badge"><span class="tool-thumb-dot"></span>สร้างสรรค์</span>
+              </div>
+              <div class="tool-body">
+                <h3 class="tool-title">สร้างภาพด้วย AI</h3>
+                <p class="tool-desc">ตอบคำถามทีละข้อ แล้วรับ Prompt สำหรับให้ AI สร้างภาพ พร้อมคลังคำสั่งพิเศษ</p>
+                <a href="../AIBA_UIFIXMA/page-image.html" class="tool-cta">
+                  <span>เริ่มใช้งาน</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Tool #5: สไตล์โปสเตอร์โฆษณาสินค้า -->
+            <article class="tool-card" data-search="สไตล์โปสเตอร์โฆษณาสินค้า เลือกสไตล์จากภาพตัวอย่าง 10 แบบ รับ Prompt สำเร็จรูปสำหรับรูปสินค้าของคุณ สร้างสรรค์">
+              <div class="tool-thumb">
+                <img
+                  src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/สไตล์โปสเตอร์โฆษณาสินค้า.jpg"
+                  alt="สไตล์โปสเตอร์โฆษณาสินค้า"
+                  loading="lazy"
+                  onerror="handleImgError(this, 'สไตล์โปสเตอร์สินค้า', '#e11d48')"
+                />
+                <span class="tool-thumb-badge"><span class="tool-thumb-dot"></span>สร้างสรรค์</span>
+              </div>
+              <div class="tool-body">
+                <h3 class="tool-title">สไตล์โปสเตอร์โฆษณาสินค้า</h3>
+                <p class="tool-desc">เลือกสไตล์จากภาพตัวอย่าง 10 แบบ รับ Prompt สำเร็จรูปสำหรับรูปสินค้าของคุณ</p>
+                <a href="../AIBA_UIFIXMA/page-poster.html" class="tool-cta">
+                  <span>เริ่มใช้งาน</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Tool #6: ภาพอวยพร -->
+            <article class="tool-card" data-search="ภาพอวยพร เลือกสไตล์ เปลี่ยนวัน คำอวยพร ชื่อ แล้วรับ Prompt สำเร็จรูป ส่งใน LINE สร้างสรรค์ การ์ดอวยพร">
+              <div class="tool-thumb">
+                <img
+                  src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/ภาพอวยพร.jpg"
+                  alt="ภาพอวยพร"
+                  loading="lazy"
+                  onerror="handleImgError(this, 'ภาพอวยพร', '#e11d48')"
+                />
+                <span class="tool-thumb-badge"><span class="tool-thumb-dot"></span>สร้างสรรค์</span>
+              </div>
+              <div class="tool-body">
+                <h3 class="tool-title">ภาพอวยพร</h3>
+                <p class="tool-desc">เลือกสไตล์ เปลี่ยนวัน คำอวยพร ชื่อ แล้วรับ Prompt สำเร็จรูป ส่งใน LINE</p>
+                <a href="../AIBA_UIFIXMA/page-greeting.html" class="tool-cta">
+                  <span>เริ่มใช้งาน</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             CATEGORY 4: วิดีโอ (2 Tools)
+             ================================================================ -->
+        <section id="cat-video" class="category-panel" style="--cat-accent: var(--cat-video); --cat-bg: var(--cat-video-bg);">
+          <div class="category-panel-header">
+            <div class="category-header-left">
+              <div class="category-badge-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 12h18"/><path d="M17 3v18"/></svg>
+              </div>
+              <div>
+                <h2>วิดีโอ</h2>
+                <p>จากภาพนิ่งสู่คลิปสั้น</p>
+              </div>
+            </div>
+            <span class="category-count-pill">2 เครื่องมือ</span>
+          </div>
+
+          <div class="tools-grid">
+            <!-- Tool #7: ภาพนิ่ง → วิดีโอ 3 ช็อต -->
+            <article class="tool-card" data-search="ภาพนิ่ง วิดีโอ 3 ช็อต กำหนดการเคลื่อนกล้องและการเคลื่อนไหวทีละช็อต สำหรับ Google Flow วิดีโอ คลิปสั้น">
+              <div class="tool-thumb">
+                <img
+                  src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/วิดีโอ 3 ช็อต.jpg"
+                  alt="ภาพนิ่ง วิดีโอ 3 ช็อต"
+                  loading="lazy"
+                  onerror="handleImgError(this, 'วิดีโอ 3 ช็อต', '#7c3aed')"
+                />
+                <span class="tool-thumb-badge"><span class="tool-thumb-dot"></span>วิดีโอ</span>
+              </div>
+              <div class="tool-body">
+                <h3 class="tool-title">ภาพนิ่ง → วิดีโอ 3 ช็อต</h3>
+                <p class="tool-desc">กำหนดการเคลื่อนกล้องและการเคลื่อนไหวทีละช็อต สำหรับ Google Flow</p>
+                <a href="../AIBA_UIFIXMA/page-flow.html" class="tool-cta">
+                  <span>เริ่มใช้งาน</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Tool #8: สั่งตัดวิดีโอใน CapCut -->
+            <article class="tool-card" data-search="สั่งตัดวิดีโอใน CapCut สร้าง Prompt สั้น ๆ สำหรับฟีเจอร์ตัดอัตโนมัติด้วย AI พร้อมนับตัวอักษร วิดีโอ">
+              <div class="tool-thumb">
+                <img
+                  src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/สั่งตัดวิดีโอใน CapCut.jpg"
+                  alt="สั่งตัดวิดีโอใน CapCut"
+                  loading="lazy"
+                  onerror="handleImgError(this, 'สั่งตัดวิดีโอ CapCut', '#7c3aed')"
+                />
+                <span class="tool-thumb-badge"><span class="tool-thumb-dot"></span>วิดีโอ</span>
+              </div>
+              <div class="tool-body">
+                <h3 class="tool-title">สั่งตัดวิดีโอใน CapCut</h3>
+                <p class="tool-desc">สร้าง Prompt สั้น ๆ สำหรับฟีเจอร์ตัดอัตโนมัติด้วย AI พร้อมนับตัวอักษร</p>
+                <a href="../AIBA_UIFIXMA/page-capcut.html" class="tool-cta">
+                  <span>เริ่มใช้งาน</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             CATEGORY 5: ผู้ช่วย AI (3 Tools)
+             ================================================================ -->
+        <section id="cat-ai" class="category-panel" style="--cat-accent: var(--cat-ai); --cat-bg: var(--cat-ai-bg);">
+          <div class="category-panel-header">
+            <div class="category-header-left">
+              <div class="category-badge-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+              </div>
+              <div>
+                <h2>ผู้ช่วย AI</h2>
+                <p>ให้ AI ทำงานแทนเราอย่างปลอดภัย</p>
+              </div>
+            </div>
+            <span class="category-count-pill">3 เครื่องมือ</span>
+          </div>
+
+          <div class="tools-grid">
+            <!-- Tool #9: สร้าง GEM -->
+            <article class="tool-card" data-search="สร้าง GEM สร้างผู้ช่วย AI ส่วนตัวใน Gemini พร้อมกฎความปลอดภัย ผู้ช่วย AI">
+              <div class="tool-thumb">
+                <img
+                  src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/สร้าง GEM.jpg"
+                  alt="สร้าง GEM"
+                  loading="lazy"
+                  onerror="handleImgError(this, 'สร้าง GEM', '#0d9488')"
+                />
+                <span class="tool-thumb-badge"><span class="tool-thumb-dot"></span>ผู้ช่วย AI</span>
+              </div>
+              <div class="tool-body">
+                <h3 class="tool-title">สร้าง GEM</h3>
+                <p class="tool-desc">สร้างผู้ช่วย AI ส่วนตัวใน Gemini พร้อมกฎความปลอดภัย</p>
+                <a href="../AIBA_UIFIXMA/page-gem.html" class="tool-cta">
+                  <span>เริ่มใช้งาน</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Tool #10: ถาม AI เรื่องใกล้ตัว -->
+            <article class="tool-card" data-search="ถาม AI เรื่องใกล้ตัว ยา ผลตรวจ จดหมายธนาคาร สิทธิรักษา ให้ AI อธิบายง่าย ๆ อย่างปลอดภัย ผู้ช่วย AI">
+              <div class="tool-thumb">
+                <img
+                  src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/ถาม AI เรื่องใกล้ตัว.jpg"
+                  alt="ถาม AI เรื่องใกล้ตัว"
+                  loading="lazy"
+                  onerror="handleImgError(this, 'ถาม AI เรื่องใกล้ตัว', '#0d9488')"
+                />
+                <span class="tool-thumb-badge"><span class="tool-thumb-dot"></span>ผู้ช่วย AI</span>
+              </div>
+              <div class="tool-body">
+                <h3 class="tool-title">ถาม AI เรื่องใกล้ตัว</h3>
+                <p class="tool-desc">ยา ผลตรวจ จดหมายธนาคาร สิทธิรักษา ให้ AI อธิบายง่าย ๆ อย่างปลอดภัย</p>
+                <a href="../AIBA_UIFIXMA/page-ask.html" class="tool-cta">
+                  <span>เริ่มใช้งาน</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Tool #11: เขียนโพสต์โซเชียล -->
+            <article class="tool-card" data-search="เขียนโพสต์โซเชียล ขายของ เล่าเรื่อง แจ้งข่าว ให้ AI เขียนโพสต์มาให้เลือก 3 แบบ ผู้ช่วย AI">
+              <div class="tool-thumb">
+                <img
+                  src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/เขียนโพสต์โซเชียล.jpg"
+                  alt="เขียนโพสต์โซเชียล"
+                  loading="lazy"
+                  onerror="handleImgError(this, 'เขียนโพสต์โซเชียล', '#0d9488')"
+                />
+                <span class="tool-thumb-badge"><span class="tool-thumb-dot"></span>ผู้ช่วย AI</span>
+              </div>
+              <div class="tool-body">
+                <h3 class="tool-title">เขียนโพสต์โซเชียล</h3>
+                <p class="tool-desc">ขายของ เล่าเรื่อง แจ้งข่าว ให้ AI เขียนโพสต์มาให้เลือก 3 แบบ</p>
+                <a href="../AIBA_UIFIXMA/page-post.html" class="tool-cta">
+                  <span>เริ่มใช้งาน</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             CATEGORY 6: ปลอดภัย (2 Tools)
+             ================================================================ -->
+        <section id="cat-safe" class="category-panel" style="--cat-accent: var(--cat-safe); --cat-bg: var(--cat-safe-bg);">
+          <div class="category-panel-header">
+            <div class="category-header-left">
+              <div class="category-badge-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+              </div>
+              <div>
+                <h2>ปลอดภัย</h2>
+                <p>รู้ทันมิจฉาชีพ</p>
+              </div>
+            </div>
+            <span class="category-count-pill">2 เครื่องมือ</span>
+          </div>
+
+          <div class="tools-grid">
+            <!-- Tool #12: รู้ทันหลอกลวง -->
+            <article class="tool-card" data-search="รู้ทันหลอกลวง ตรวจข้อความหรือสายแปลก ๆ กับ AI ก่อนทำอะไร พร้อมสัญญาณเตือน 5 ข้อ ปลอดภัย มิจฉาชีพ">
+              <div class="tool-thumb">
+                <img
+                  src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/รู้ทันหลอกลวง.jpg"
+                  alt="รู้ทันหลอกลวง"
+                  loading="lazy"
+                  onerror="handleImgError(this, 'รู้ทันหลอกลวง', '#be123c')"
+                />
+                <span class="tool-thumb-badge"><span class="tool-thumb-dot"></span>ปลอดภัย</span>
+              </div>
+              <div class="tool-body">
+                <h3 class="tool-title">รู้ทันหลอกลวง</h3>
+                <p class="tool-desc">ตรวจข้อความหรือสายแปลก ๆ กับ AI ก่อนทำอะไร พร้อมสัญญาณเตือน 5 ข้อ</p>
+                <a href="../AIBA_UIFIXMA/page-scam.html" class="tool-cta">
+                  <span>เริ่มใช้งาน</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Tool #13: เกม วัยเก๋ารู้ทัน -->
+            <article class="tool-card" data-search="เกม วัยเก๋ารู้ทัน จำลอง 10 สถานการณ์จริง เลือกว่าจะทำอย่างไร กับน้องแมวจิ๋ว ปลอดภัย มิจฉาชีพ">
+              <div class="tool-thumb">
+                <img
+                  src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/เกม วัยเก๋ารู้ทัน.jpg"
+                  alt="เกม วัยเก๋ารู้ทัน"
+                  loading="lazy"
+                  onerror="handleImgError(this, 'เกม วัยเก๋ารู้ทัน', '#be123c')"
+                />
+                <span class="tool-thumb-badge"><span class="tool-thumb-dot"></span>ปลอดภัย</span>
+              </div>
+              <div class="tool-body">
+                <h3 class="tool-title">เกม วัยเก๋ารู้ทัน</h3>
+                <p class="tool-desc">จำลอง 10 สถานการณ์จริง เลือกว่าจะทำอย่างไร กับน้องแมวจิ๋ว</p>
+                <a href="../AIBA_UIFIXMA/page-scam-game.html" class="tool-cta">
+                  <span>เริ่มใช้งาน</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             CATEGORY 7: วิธีใช้งาน (4 ขั้นตอน)
+             ================================================================ -->
+        <section id="cat-guide" class="category-panel" style="--cat-accent: var(--cat-guide); --cat-bg: var(--cat-guide-bg);">
+          <div class="category-panel-header">
+            <div class="category-header-left">
+              <div class="category-badge-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+              </div>
+              <div>
+                <h2>วิธีใช้งาน</h2>
+                <p>ใช้งานเพียง 4 ขั้นตอน เหมือนกันทุกระบบ</p>
+              </div>
+            </div>
+            <a href="#cat-lab" class="category-count-pill" style="text-decoration:none;">เริ่มเลือกเครื่องมือ ↑</a>
+          </div>
+
+          <div class="guide-steps-grid">
+            <div class="guide-step-card">
+              <div class="step-top-row">
+                <span class="step-pill">ขั้นตอนที่ 1</span>
+                <span class="step-icon-circle" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                </span>
+              </div>
+              <h3 class="step-title">1. เลือกเครื่องมือ</h3>
+              <p class="step-desc">เลือกหัวข้อหรือเครื่องมือที่ตรงกับเรื่องที่ต้องการให้ช่วย</p>
+            </div>
+
+            <div class="guide-step-card">
+              <div class="step-top-row">
+                <span class="step-pill">ขั้นตอนที่ 2</span>
+                <span class="step-icon-circle" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </span>
+              </div>
+              <h3 class="step-title">2. ตอบคำถาม</h3>
+              <p class="step-desc">กรอกข้อมูลหรือเลือกตัวเลือกสั้น ๆ ตามคำแนะนำบนหน้าจอ</p>
+            </div>
+
+            <div class="guide-step-card">
+              <div class="step-top-row">
+                <span class="step-pill">ขั้นตอนที่ 3</span>
+                <span class="step-icon-circle" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                </span>
+              </div>
+              <h3 class="step-title">3. รับ Prompt</h3>
+              <p class="step-desc">ระบบจะเรียบเรียงคำสั่ง (Prompt) ที่แม่นยำให้โดยอัตโนมัติ</p>
+            </div>
+
+            <div class="guide-step-card">
+              <div class="step-top-row">
+                <span class="step-pill">ขั้นตอนที่ 4</span>
+                <span class="step-icon-circle" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                </span>
+              </div>
+              <h3 class="step-title">4. คัดลอกไปใช้งาน</h3>
+              <p class="step-desc">กดปุ่มคัดลอกแล้วนำไปวางใน AI เพื่อรับผลลัพธ์ได้ทันที</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       4. BOTTOM FULL-WIDTH GRADIENT CTA STRIP
+       ======================================================================== -->
+  <section class="cta-strip-section" aria-label="ทดลองใช้งาน AiBA Prompt Lab">
+    <div class="cta-strip-inner">
+      <div class="cta-strip-left">
+        <div class="cta-icon-box" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+        </div>
+        <div>
+          <h3>อยากฝึกเขียนคำสั่ง AI ด้วยตัวเองให้เก่งขึ้นไหม?</h3>
+          <p>เริ่มต้นลองเขียน ดูผลลัพธ์ และปรับคำสั่งได้ทันทีที่ AiBA Prompt Lab หรือกลับไปอ่านภาพรวมที่หน้าหลัก</p>
+        </div>
+      </div>
+      <div class="cta-strip-actions">
+        <a href="index.html" class="cta-strip-btn-outline">
+          <span>กลับหน้าหลัก</span>
+        </a>
+        <a href="../AIBA_UIFIXMA/AiBA Prompt Lab.html" class="cta-strip-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4V8Z"/></svg>
+          <span>เปิด AiBA Prompt Lab</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. INSTITUTIONAL FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <!-- Column 1: AiBA Center Identity -->
+        <div>
+          <div class="footer-brand-row">
+            <div class="footer-logo-badge">
+              <img
+                src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/aiba-logo.png"
+                alt="โลโก้ศูนย์ AiBA"
+                onerror="handleImgError(this, 'AiBA', '#5230BB', 'logo')"
+              />
+              <span style="width:1px;height:22px;background:rgba(30,31,75,0.16);" aria-hidden="true"></span>
+              <img
+                src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/pim-logo.png"
+                alt="โลโก้สถาบันการจัดการปัญญาภิวัฒน์ (PIM)"
+                onerror="handleImgError(this, 'PIM', '#047857', 'logo')"
+              />
+            </div>
+          </div>
+          <h3 class="footer-title">ศูนย์ AiBA · Artificial Intelligence Beyond Academy</h3>
+          <p class="footer-subtitle">
+            ศูนย์พัฒนาทักษะปัญญาประดิษฐ์เพื่อทุกวัย<br />
+            สถาบันการจัดการปัญญาภิวัฒน์ (Panyapiwat Institute of Management)
+          </p>
+        </div>
+
+        <!-- Column 2: PIM Contact Info -->
+        <div>
+          <h3 class="footer-title">สถาบันการจัดการปัญญาภิวัฒน์ (PIM)</h3>
+          <ul class="footer-contact-list">
+            <li class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>85/1 หมู่ 2 ถ.แจ้งวัฒนะ ต.บางตลาด อ.ปากเกร็ด นนทบุรี 11120</span>
+            </li>
+            <li class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>โทร. 0 2855 0000</span>
+            </li>
+            <li class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              <a href="https://www.pim.ac.th" target="_blank" rel="noopener">www.pim.ac.th</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Official Social Channels -->
+        <div>
+          <h3 class="footer-title">ติดตามข่าวสารและกิจกรรม</h3>
+          <p class="footer-subtitle">ช่องทางติดต่อสื่อสารอย่างเป็นทางการของศูนย์ AiBA และ PIM</p>
+          <div class="footer-socials" aria-label="โซเชียลมีเดีย">
+            <a href="https://www.facebook.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Facebook">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="https://www.youtube.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="YouTube">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+            </a>
+            <a href="https://www.tiktok.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="TikTok">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </a>
+            <a href="https://www.pim.ac.th" target="_blank" rel="noopener" class="footer-social-btn" aria-label="เว็บไซต์ PIM">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <hr class="footer-hr" />
+
+      <div class="footer-bottom">
+        <div class="footer-nav-links">
+          <a href="index.html" class="footer-verify-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>หน้าหลักศูนย์ AiBA</span>
+          </a>
+          <span style="color:rgba(255,255,255,0.28);" aria-hidden="true">|</span>
+          <a href="aiba-connect.html" class="footer-verify-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+            <span>AiBA Connect — ศูนย์รวมเครื่องมือ AI เพื่อทุกวัย</span>
+          </a>
+        </div>
+        <p class="footer-copyright">© 2569 ศูนย์ AiBA — สถาบันการจัดการปัญญาภิวัฒน์ (PIM) | ALL RIGHTS RESERVED</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       6. FLOATING BOTTOM-RIGHT UTILITY CLUSTER (BACK-TO-TOP + COLOR PALETTE)
+       ======================================================================== -->
+  <div class="floating-cluster">
+    <button type="button" class="fab-btn fab-top" id="backToTopBtn" title="กลับขึ้นด้านบน" aria-label="กลับขึ้นด้านบน">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+    <button type="button" class="fab-btn fab-palette" id="themePaletteBtn" title="เปลี่ยนธีมสีและโหมดหน้าจอ" aria-expanded="false" aria-controls="themePopover" aria-label="เลือกธีมสี">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+    </button>
+  </div>
+
+  <!-- Color Theme & Mode Popover -->
+  <div class="theme-popover" id="themePopover" role="dialog" aria-label="ตั้งค่าธีมสีและโหมดหน้าจอ">
+    <div class="theme-popover-title">
+      <span>ปรับแต่งธีมสีหน้าเว็บ</span>
+      <button type="button" id="closeThemePopover" aria-label="ปิดหน้าต่างธีมสี" style="font-size:0.9rem;color:var(--text-muted);">✕</button>
+    </div>
+    <div class="theme-swatch-grid">
+      <button type="button" class="theme-swatch active" data-color-choice="indigo" style="background:linear-gradient(135deg,#5230BB,#3b3fa0);" title="ม่วง-คราม (ค่าเริ่มต้น)" aria-label="ธีมสีม่วงคราม">✓</button>
+      <button type="button" class="theme-swatch" data-color-choice="ocean" style="background:linear-gradient(135deg,#1e40af,#2563eb);" title="น้ำเงินเทคโนโลยี" aria-label="ธีมสีน้ำเงินเทคโนโลยี"></button>
+      <button type="button" class="theme-swatch" data-color-choice="emerald" style="background:linear-gradient(135deg,#065f46,#047857);" title="เขียว PIM" aria-label="ธีมสีเขียว PIM"></button>
+      <button type="button" class="theme-swatch" data-color-choice="violet" style="background:linear-gradient(135deg,#6d28d9,#ff6b6b);" title="AiBA ไวโอเล็ต" aria-label="ธีมสี AiBA ไวโอเล็ต"></button>
+    </div>
+    <div class="theme-mode-row">
+      <button type="button" class="theme-mode-btn active" data-mode-choice="light">☀ สว่าง</button>
+      <button type="button" class="theme-mode-btn" data-mode-choice="dark">🌙 มืด</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       7. VANILLA JAVASCRIPT — CAROUSEL, THEME, FONT SCALE, SEARCH, NAV & SCROLL
+       ======================================================================== -->
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+
+      /* ----------------------------------------------------------------------
+         A. DARK/LIGHT MODE + COLOR PALETTE SWITCHER
+         ---------------------------------------------------------------------- */
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeText = document.getElementById('themeText');
+      const themeIcon = document.getElementById('themeIcon');
+      const themePaletteBtn = document.getElementById('themePaletteBtn');
+      const themePopover = document.getElementById('themePopover');
+      const closeThemePopover = document.getElementById('closeThemePopover');
+      const swatchBtns = document.querySelectorAll('[data-color-choice]');
+      const modeBtns = document.querySelectorAll('[data-mode-choice]');
+
+      function applyTheme(theme) {
+        const next = theme === 'dark' ? 'dark' : 'light';
+        htmlEl.setAttribute('data-theme', next);
+        try { localStorage.setItem('aiba:newui:theme', next); } catch (e) {}
+
+        if (next === 'dark') {
+          themeText.textContent = 'สว่าง';
+          themeIcon.innerHTML =
+            '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>';
+        } else {
+          themeText.textContent = 'มืด';
+          themeIcon.innerHTML = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+        }
+
+        modeBtns.forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-mode-choice') === next);
+        });
+      }
+
+      function applyColor(colorName) {
+        const allowed = ['indigo', 'ocean', 'emerald', 'violet'];
+        const next = allowed.includes(colorName) ? colorName : 'indigo';
+        htmlEl.setAttribute('data-color', next);
+        try { localStorage.setItem('aiba:newui:color', next); } catch (e) {}
+
+        swatchBtns.forEach((btn) => {
+          const isMatch = btn.getAttribute('data-color-choice') === next;
+          btn.classList.toggle('active', isMatch);
+          btn.textContent = isMatch ? '✓' : '';
+        });
+      }
+
+      let savedTheme = 'light';
+      let savedColor = 'indigo';
+      try {
+        savedTheme = localStorage.getItem('aiba:newui:theme') || localStorage.getItem('aiba:theme') || 'light';
+        savedColor = localStorage.getItem('aiba:newui:color') || 'indigo';
+      } catch (e) {}
+
+      applyTheme(savedTheme);
+      applyColor(savedColor);
+
+      themeToggleBtn.addEventListener('click', () => {
+        const current = htmlEl.getAttribute('data-theme');
+        applyTheme(current === 'light' ? 'dark' : 'light');
+      });
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => applyTheme(btn.getAttribute('data-mode-choice')));
+      });
+
+      swatchBtns.forEach((btn) => {
+        btn.addEventListener('click', () => applyColor(btn.getAttribute('data-color-choice')));
+      });
+
+      themePaletteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = themePopover.classList.toggle('open');
+        themePaletteBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      closeThemePopover.addEventListener('click', () => {
+        themePopover.classList.remove('open');
+        themePaletteBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!themePopover.contains(e.target) && e.target !== themePaletteBtn) {
+          themePopover.classList.remove('open');
+          themePaletteBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         B. ACCESSIBILITY FONT SIZE CONTROLLER (A- / A+)
+         ---------------------------------------------------------------------- */
+      const fontIncBtn = document.getElementById('fontIncBtn');
+      const fontDecBtn = document.getElementById('fontDecBtn');
+      const fontSizes = [15, 16, 18, 20];
+      let fontIdx = 1;
+
+      try {
+        const storedIdx = parseInt(localStorage.getItem('aiba:newui:fontIdx'), 10);
+        if (!isNaN(storedIdx) && storedIdx >= 0 && storedIdx < fontSizes.length) {
+          fontIdx = storedIdx;
+        }
+      } catch (e) {}
+
+      function applyFontSize(idx) {
+        fontIdx = Math.max(0, Math.min(fontSizes.length - 1, idx));
+        htmlEl.style.fontSize = fontSizes[fontIdx] + 'px';
+        fontDecBtn.disabled = fontIdx === 0;
+        fontIncBtn.disabled = fontIdx === fontSizes.length - 1;
+        try { localStorage.setItem('aiba:newui:fontIdx', String(fontIdx)); } catch (e) {}
+      }
+
+      applyFontSize(fontIdx);
+
+      fontIncBtn.addEventListener('click', () => applyFontSize(fontIdx + 1));
+      fontDecBtn.addEventListener('click', () => applyFontSize(fontIdx - 1));
+
+      /* ----------------------------------------------------------------------
+         C. MOBILE RESPONSIVE MENU DRAWER
+         ---------------------------------------------------------------------- */
+      const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const hamburgerIcon = document.getElementById('hamburgerIcon');
+
+      function setDrawerOpen(open) {
+        mobileDrawer.classList.toggle('open', open);
+        mobileMenuToggle.setAttribute('aria-expanded', String(open));
+        hamburgerIcon.innerHTML = open
+          ? '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
+          : '<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>';
+      }
+
+      mobileMenuToggle.addEventListener('click', () => {
+        setDrawerOpen(!mobileDrawer.classList.contains('open'));
+      });
+
+      mobileDrawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setDrawerOpen(false));
+      });
+
+      /* ----------------------------------------------------------------------
+         D. HERO BANNER CAROUSEL (AUTO-PLAY, ARROWS, DOTS, SWIPE)
+         ---------------------------------------------------------------------- */
+      const carouselEl = document.getElementById('heroCarousel');
+      const track = document.getElementById('carouselTrack');
+      const slides = track ? Array.from(track.children) : [];
+      const prevBtn = document.getElementById('carouselPrev');
+      const nextBtn = document.getElementById('carouselNext');
+      const dots = Array.from(document.querySelectorAll('#carouselDots .carousel-dot'));
+
+      let currentSlide = 0;
+      let autoTimer = null;
+      const AUTO_INTERVAL = 5500;
+
+      function goToSlide(index) {
+        if (!slides.length) return;
+        currentSlide = (index + slides.length) % slides.length;
+        track.style.transform = 'translateX(-' + currentSlide * 100 + '%)';
+
+        dots.forEach((dot, i) => {
+          const active = i === currentSlide;
+          dot.classList.toggle('active', active);
+          dot.setAttribute('aria-selected', String(active));
+        });
+      }
+
+      function startAutoPlay() {
+        stopAutoPlay();
+        autoTimer = setInterval(() => goToSlide(currentSlide + 1), AUTO_INTERVAL);
+      }
+
+      function stopAutoPlay() {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+        }
+      }
+
+      prevBtn.addEventListener('click', () => {
+        goToSlide(currentSlide - 1);
+        startAutoPlay();
+      });
+
+      nextBtn.addEventListener('click', () => {
+        goToSlide(currentSlide + 1);
+        startAutoPlay();
+      });
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const targetIdx = parseInt(dot.getAttribute('data-slide'), 10);
+          if (!isNaN(targetIdx)) {
+            goToSlide(targetIdx);
+            startAutoPlay();
+          }
+        });
+      });
+
+      carouselEl.addEventListener('mouseenter', stopAutoPlay);
+      carouselEl.addEventListener('mouseleave', startAutoPlay);
+      carouselEl.addEventListener('focusin', stopAutoPlay);
+      carouselEl.addEventListener('focusout', startAutoPlay);
+
+      let touchStartX = 0;
+      carouselEl.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+        stopAutoPlay();
+      }, { passive: true });
+
+      carouselEl.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(diff) > 45) {
+          goToSlide(diff > 0 ? currentSlide - 1 : currentSlide + 1);
+        }
+        startAutoPlay();
+      }, { passive: true });
+
+      startAutoPlay();
+
+      /* ----------------------------------------------------------------------
+         E. REAL-TIME TOOL SEARCH FILTER
+         ---------------------------------------------------------------------- */
+      const searchInput = document.getElementById('toolSearchInput');
+      const searchClearBtn = document.getElementById('searchClearBtn');
+      const resetSearchBtn = document.getElementById('resetSearchBtn');
+      const emptySearchState = document.getElementById('emptySearchState');
+      const toolCards = Array.from(document.querySelectorAll('.tool-card'));
+      const toolCategoryPanels = Array.from(document.querySelectorAll('.category-panel')).filter(
+        (panel) => panel.id !== 'cat-guide'
+      );
+
+      function runSearchFilter() {
+        const query = searchInput.value.trim().toLowerCase();
+        searchClearBtn.classList.toggle('visible', query.length > 0);
+
+        let visibleCount = 0;
+        toolCards.forEach((card) => {
+          const keywords = (card.getAttribute('data-search') || '').toLowerCase();
+          const title = (card.querySelector('.tool-title')?.textContent || '').toLowerCase();
+          const matched = !query || keywords.includes(query) || title.includes(query);
+          card.style.display = matched ? 'flex' : 'none';
+          if (matched) visibleCount++;
+        });
+
+        toolCategoryPanels.forEach((panel) => {
+          const hasVisible = Array.from(panel.querySelectorAll('.tool-card')).some(
+            (card) => card.style.display !== 'none'
+          );
+          panel.style.display = hasVisible ? 'block' : 'none';
+        });
+
+        emptySearchState.classList.toggle('visible', visibleCount === 0);
+      }
+
+      function clearSearch() {
+        searchInput.value = '';
+        runSearchFilter();
+      }
+
+      searchInput.addEventListener('input', runSearchFilter);
+      searchClearBtn.addEventListener('click', () => {
+        clearSearch();
+        searchInput.focus();
+      });
+      resetSearchBtn.addEventListener('click', clearSearch);
+
+      /* ----------------------------------------------------------------------
+         F. SCROLL SPY (NAVBAR + SIDEBAR) & BACK-TO-TOP BUTTON
+         ---------------------------------------------------------------------- */
+      const backToTopBtn = document.getElementById('backToTopBtn');
+      const categoryIds = ['cat-lab', 'cat-tool', 'cat-create', 'cat-video', 'cat-ai', 'cat-safe', 'cat-guide'];
+      const navTargetLinks = Array.from(document.querySelectorAll('[data-nav-target]'));
+      const sideTargetLinks = Array.from(document.querySelectorAll('[data-side-target]'));
+
+      function setActiveHighlights(activeId) {
+        navTargetLinks.forEach((link) => {
+          const target = link.getAttribute('data-nav-target');
+          link.classList.toggle('active', target === activeId);
+        });
+
+        const sideActive = activeId === 'top' ? 'all' : activeId;
+        sideTargetLinks.forEach((link) => {
+          const target = link.getAttribute('data-side-target');
+          link.classList.toggle('active', target === sideActive);
+        });
+      }
+
+      const allSideBtn = document.querySelector('[data-side-target="all"]');
+      if (allSideBtn) {
+        allSideBtn.addEventListener('click', () => {
+          clearSearch();
+          setActiveHighlights('top');
+        });
+      }
+
+      function onScroll() {
+        const y = window.scrollY || window.pageYOffset;
+        backToTopBtn.classList.toggle('visible', y > 320);
+
+        const catalogTop = document.getElementById('tools-catalog').getBoundingClientRect().top;
+        if (catalogTop > 180) {
+          setActiveHighlights('top');
+          return;
+        }
+
+        const nearBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 60;
+        if (nearBottom) {
+          setActiveHighlights('cat-guide');
+          return;
+        }
+
+        let current = 'cat-lab';
+        for (let i = 0; i < categoryIds.length; i++) {
+          const el = document.getElementById(categoryIds[i]);
+          if (el && el.style.display !== 'none') {
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= 150) {
+              current = categoryIds[i];
+            }
+          }
+        }
+        setActiveHighlights(current);
+      }
+
+      let scrollTicking = false;
+      window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          requestAnimationFrame(() => {
+            onScroll();
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
+      }, { passive: true });
+
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      onScroll();
+    })();
+  </script>
+</body>
+</html>
