@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light" data-color="indigo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ติดต่อเรา — ศูนย์ปัญญาประดิษฐ์ AiBA | สถาบันการจัดการปัญญาภิวัฒน์ (PIM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — INSTITUTIONAL THEME + CONTACT PAGE
+       ========================================================================== */
+    :root {
+      --font-heading: 'Kanit', sans-serif;
+      --font-body: 'Sarabun', 'Kanit', sans-serif;
+
+      /* Primary Theme Palette (Default: Royal Indigo-Purple) */
+      --nav-bg: #5230BB;
+      --primary: #3b3fa0;
+      --primary-light: #5a60c8;
+      --primary-dark: #252870;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --et-red: #b91c2e;
+      --et-red-light: #dc2638;
+      --footer-start: #252870;
+      --footer-end: #131440;
+
+      --success: #059669;
+      --success-bg: rgba(5, 150, 105, 0.12);
+
+      /* Light Surface & Text */
+      --bg: #eef0fb;
+      --surface: #ffffff;
+      --surface-soft: #f3f4fb;
+      --surface-tint: #eef0ff;
+      --surface-input: #fbfbfe;
+      --text-heading: #1e1f4b;
+      --text-body: #374151;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --border-soft: #e4e5f0;
+
+      /* Shadows */
+      --shadow-nav: 0 4px 18px rgba(30, 31, 75, 0.25);
+      --shadow-card: 0 2px 14px rgba(30, 31, 75, 0.08);
+      --shadow-card-hover: 0 12px 28px rgba(59, 63, 160, 0.16);
+
+      --nav-height: 64px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --radius-pill: 999px;
+    }
+
+    /* Color Theme Presets */
+    [data-color="ocean"] {
+      --nav-bg: #1e40af;
+      --primary: #2563eb;
+      --primary-light: #3b82f6;
+      --primary-dark: #1e3a8a;
+      --accent: #f59e0b;
+      --footer-start: #1e3a8a;
+      --footer-end: #0f172a;
+    }
+
+    [data-color="emerald"] {
+      --nav-bg: #065f46;
+      --primary: #047857;
+      --primary-light: #10b981;
+      --primary-dark: #064e3b;
+      --accent: #f59e0b;
+      --footer-start: #064e3b;
+      --footer-end: #022c22;
+    }
+
+    [data-color="violet"] {
+      --nav-bg: #6d28d9;
+      --primary: #7c3aed;
+      --primary-light: #9333ea;
+      --primary-dark: #4c1d95;
+      --accent: #ff6b6b;
+      --footer-start: #3b1e54;
+      --footer-end: #161936;
+    }
+
+    /* Dark Mode Overrides */
+    [data-theme="dark"] {
+      --bg: #0f1225;
+      --surface: #181d38;
+      --surface-soft: #21274a;
+      --surface-tint: #252c54;
+      --surface-input: #141830;
+      --text-heading: #f8fafc;
+      --text-body: #e2e8f0;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.13);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.35);
+      --shadow-card-hover: 0 14px 30px rgba(0, 0, 0, 0.5);
+      --success: #34d399;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--text-body);
+      line-height: 1.72;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: clip;
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      color: var(--text-heading);
+      font-weight: 600;
+      line-height: 1.32;
+      letter-spacing: 0.015em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: var(--font-heading);
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       3. FIXED TOP INSTITUTIONAL NAVBAR (5 MAIN MENUS + GO TO ET + UTILITIES)
+       ========================================================================== */
+    .site-navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      min-height: var(--nav-height);
+      background: var(--nav-bg);
+      color: #ffffff;
+      box-shadow: var(--shadow-nav);
+      transition: background-color 0.28s ease;
+    }
+
+    .navbar-inner {
+      max-width: min(1600px, 98%);
+      margin: 0 auto;
+      min-height: var(--nav-height);
+      padding: 0.4rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .navbar-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.58rem;
+      color: #ffffff;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    .navbar-pim-logo {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+      background: transparent;
+      border: none;
+      padding: 0;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.28));
+      transition: height 0.2s ease, transform 0.2s ease;
+    }
+
+    .navbar-brand:hover .navbar-pim-logo {
+      transform: scale(1.03);
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 0.36rem;
+      font-family: var(--font-heading);
+      white-space: nowrap;
+    }
+
+    .brand-title {
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .brand-org {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .navbar-menu {
+      display: flex;
+      align-items: center;
+      gap: 0.24rem;
+      list-style: none;
+      margin-right: auto;
+      margin-left: 0.65rem;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.44rem 0.78rem;
+      border-radius: 8px;
+      font-family: var(--font-heading);
+      font-size: 0.89rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.9);
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      opacity: 0.92;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .nav-link.active {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .navbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.42rem;
+      flex-shrink: 0;
+    }
+
+    .nav-et-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      height: 35px;
+      padding: 0 0.82rem 0 0.62rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--et-red) 0%, var(--et-red-light) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      color: #ffffff;
+      font-family: var(--font-heading);
+      font-size: 0.81rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .nav-et-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+      border-color: #fde68a;
+    }
+
+    .nav-et-icon {
+      height: 18px;
+      width: auto;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .nav-util-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.32rem;
+      height: 34px;
+      min-width: 34px;
+      padding: 0 0.68rem;
+      border-radius: 20px;
+      border: 1.5px solid rgba(255, 255, 255, 0.58);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-family: var(--font-heading);
+      font-size: 0.83rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-util-btn:hover {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border-color: #ffffff;
+    }
+
+    .nav-util-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .nav-util-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .nav-divider-v {
+      width: 1px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.28);
+      margin: 0 0.08rem;
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      border: 1.5px solid rgba(255, 255, 255, 0.58);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      transition: background 0.2s ease;
+    }
+
+    .mobile-menu-toggle:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--primary-dark);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.9rem 1rem 1.05rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      max-height: calc(100vh - var(--nav-height));
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+      animation: slideDown 0.2s ease;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mobile-drawer-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .mobile-drawer-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.68rem 0.88rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      font-family: var(--font-heading);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: background 0.2s ease;
+    }
+
+    .mobile-drawer-link:hover,
+    .mobile-drawer-link.active {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .mobile-drawer-link svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .mobile-drawer-et {
+      background: linear-gradient(135deg, var(--et-red) 0%, var(--et-red-light) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       4. CONTACT PAGE HERO
+       ========================================================================== */
+    .contact-hero {
+      margin-top: var(--nav-height);
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 58%, var(--primary-light) 100%);
+      color: #ffffff;
+      padding: 2.8rem 1.25rem 4.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-hero::before {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.07);
+      top: -120px;
+      right: -80px;
+      pointer-events: none;
+    }
+
+    .contact-hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.26rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fde68a;
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 0.65rem;
+    }
+
+    .contact-hero h1 {
+      color: #ffffff;
+      font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-hero p {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.98rem;
+      max-width: 680px;
+      line-height: 1.72;
+    }
+
+    .hero-brand-card {
+      background: rgba(255, 255, 255, 0.96);
+      padding: 0.65rem 1.15rem;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-brand-card img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* ==========================================================================
+       5. CONTACT MAIN CONTENT (INFO + FORM + GOOGLE MAPS)
+       ========================================================================== */
+    .contact-main {
+      max-width: min(1300px, 95%);
+      margin: -2.6rem auto 3rem;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .contact-two-col {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 1.6rem;
+      align-items: stretch;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 1.85rem;
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.28s ease;
+    }
+
+    .card-section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--primary);
+      padding-bottom: 0.95rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1.5px solid var(--border-soft);
+    }
+
+    [data-theme="dark"] .card-section-title {
+      color: #c7d2fe;
+    }
+
+    .card-title-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--surface-tint);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .card-title-icon {
+      color: #c7d2fe;
+    }
+
+    /* Contact Info List */
+    .info-item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      padding: 0.95rem 1.05rem;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+    }
+
+    .info-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--surface-tint);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .info-icon-box {
+      color: #c7d2fe;
+    }
+
+    .info-item strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 0.94rem;
+      color: var(--text-heading);
+      margin-bottom: 0.15rem;
+    }
+
+    .info-item p,
+    .info-item a {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .info-item a {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    [data-theme="dark"] .info-item a {
+      color: #93c5fd;
+    }
+
+    .info-item a:hover {
+      text-decoration: underline;
+    }
+
+    /* Social Buttons */
+    .social-block-title {
+      font-family: var(--font-heading);
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-heading);
+      margin-bottom: 0.75rem;
+    }
+
+    .social-buttons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+    }
+
+    .social-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.7rem 0.8rem;
+      border-radius: 12px;
+      font-family: var(--font-heading);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #ffffff;
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .social-pill-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .social-fb { background: #1877f2; }
+    .social-yt { background: #e62117; }
+    .social-tt { background: #111827; border: 1px solid rgba(255, 255, 255, 0.16); }
+
+    /* Contact Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-family: var(--font-heading);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-heading);
+    }
+
+    .required-star {
+      color: #e11d48;
+      margin-left: 2px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.72rem 0.95rem;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-input);
+      color: var(--text-heading);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 63, 160, 0.14);
+    }
+
+    .form-control::placeholder {
+      color: var(--text-muted);
+    }
+
+    textarea.form-control {
+      min-height: 138px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+
+    .form-submit-row {
+      margin-top: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-submit-form {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.75rem;
+      border-radius: var(--radius-pill);
+      background: var(--primary);
+      color: #ffffff;
+      font-family: var(--font-heading);
+      font-size: 0.96rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(59, 63, 160, 0.24);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-submit-form:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .form-privacy-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Confirmation Alert Box */
+    .form-success-alert {
+      display: none;
+      margin-top: 1.25rem;
+      padding: 1.15rem 1.25rem;
+      border-radius: 14px;
+      background: var(--success-bg);
+      border: 1.5px solid var(--success);
+      color: var(--text-heading);
+      animation: slideDown 0.25s ease;
+    }
+
+    .form-success-alert.visible {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .success-check-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--success);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+
+    .form-success-alert h4 {
+      color: var(--success);
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .form-success-alert p {
+      font-size: 0.9rem;
+      color: var(--text-body);
+      line-height: 1.55;
+    }
+
+    /* Responsive Google Maps Card */
+    .map-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .btn-map-external {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 1.1rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      font-family: var(--font-heading);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    [data-theme="dark"] .btn-map-external {
+      color: #c7d2fe;
+      border-color: #a5b4fc;
+    }
+
+    .btn-map-external:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .map-embed-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      min-height: 320px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .map-embed-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       6. INSTITUTIONAL FOOTER
+       ========================================================================== */
+    .site-footer {
+      background: linear-gradient(135deg, var(--footer-start) 0%, var(--footer-end) 100%);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 2.6rem 1.25rem 1.5rem;
+    }
+
+    .footer-container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.1fr 0.75fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .footer-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .footer-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 0.3rem 0.55rem;
+      border-radius: 10px;
+    }
+
+    .footer-logo-badge img {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .footer-title {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
+    }
+
+    .footer-subtitle {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.74);
+      line-height: 1.65;
+    }
+
+    .footer-contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.45rem;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .footer-contact-item svg {
+      width: 17px;
+      height: 17px;
+      color: #fde68a;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .footer-contact-item a:hover {
+      color: #fde68a;
+      text-decoration: underline;
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-social-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    }
+
+    .footer-social-btn:hover {
+      background: #fde68a;
+      color: #1e1f4b;
+      border-color: #fde68a;
+      transform: translateY(-2px);
+    }
+
+    .footer-hr {
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      margin: 1.8rem 0 1.15rem;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .footer-nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.05rem;
+    }
+
+    .footer-verify-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.36rem;
+      font-family: var(--font-heading);
+      font-size: 0.87rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .footer-verify-link:hover {
+      color: #fde68a;
+    }
+
+    .footer-sep {
+      color: rgba(255, 255, 255, 0.26);
+    }
+
+    .footer-copyright {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* ==========================================================================
+       7. FLOATING UTILITY CLUSTER
+       ========================================================================== */
+    .floating-cluster {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 950;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .fab-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(30, 31, 75, 0.26);
+      transition: transform 0.2s ease, opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .fab-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .fab-top {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .fab-top.visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    [data-theme="dark"] .fab-top {
+      color: #c7d2fe;
+    }
+
+    .fab-palette {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+      color: #ffffff;
+    }
+
+    .theme-popover {
+      position: fixed;
+      right: 20px;
+      bottom: 78px;
+      z-index: 960;
+      width: 245px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem;
+      box-shadow: 0 14px 36px rgba(15, 18, 37, 0.24);
+      display: none;
+    }
+
+    .theme-popover.open {
+      display: block;
+      animation: slideDown 0.18s ease;
+    }
+
+    .theme-popover-title {
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-heading);
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .theme-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .theme-swatch {
+      height: 36px;
+      border-radius: 10px;
+      border: 2.5px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-swatch:hover {
+      transform: scale(1.06);
+    }
+
+    .theme-swatch.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+    }
+
+    .theme-mode-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+
+    .theme-mode-btn {
+      padding: 0.42rem 0.6rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-heading);
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    .theme-mode-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       8. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1220px) {
+      .nav-link {
+        padding: 0.4rem 0.58rem;
+        font-size: 0.84rem;
+      }
+      .brand-org {
+        display: none;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .navbar-menu {
+        display: none;
+      }
+      .mobile-menu-toggle {
+        display: inline-flex;
+      }
+      .contact-two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .navbar-pim-logo {
+        height: 36px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+
+    @media (max-width: 680px) {
+      :root {
+        --nav-height: 58px;
+      }
+      .navbar-inner {
+        padding: 0.35rem 0.65rem;
+        gap: 0.38rem;
+      }
+      .navbar-pim-logo {
+        height: 32px;
+      }
+      .brand-title {
+        font-size: 0.94rem;
+      }
+      .nav-et-btn {
+        height: 32px;
+        padding: 0 0.55rem;
+        font-size: 0.72rem;
+        gap: 0.28rem;
+      }
+      .nav-et-icon {
+        height: 14px;
+      }
+      .nav-util-btn {
+        height: 32px;
+        min-width: 32px;
+        padding: 0 0.5rem;
+        font-size: 0.77rem;
+      }
+      .theme-label-text,
+      .nav-divider-v {
+        display: none;
+      }
+      .contact-hero {
+        padding: 2rem 0.9rem 3.5rem;
+      }
+      .contact-main {
+        padding: 0 0.75rem;
+      }
+      .contact-card {
+        padding: 1.3rem;
+      }
+      .form-grid,
+      .social-buttons-grid,
+      .mobile-drawer-list {
+        grid-template-columns: 1fr;
+      }
+      .btn-submit-form {
+        width: 100%;
+      }
+      .map-embed-wrap {
+        aspect-ratio: 4 / 3;
+        min-height: 270px;
+      }
+      .floating-cluster {
+        right: 12px;
+        bottom: 14px;
+      }
+      .theme-popover {
+        right: 12px;
+        bottom: 68px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .nav-et-text {
+        display: none;
+      }
+      .navbar-pim-logo {
+        height: 28px;
+      }
+      .brand-title {
+        font-size: 0.88rem;
+      }
+      .nav-util-btn {
+        height: 30px;
+        min-width: 30px;
+        padding: 0 0.4rem;
+        font-size: 0.74rem;
+      }
+      .mobile-menu-toggle {
+        width: 34px;
+        height: 34px;
+      }
+    }
+  </style>
+
+  <!-- Dual-Path Smart Image Fallback Helper -->
+  <script>
+    window.handleImgError = function (img, label, accentHex, kind) {
+      if (!img) return;
+      var rawSrc = img.getAttribute('src') || '';
+      if (!img.dataset.pathRetried) {
+        if (rawSrc.indexOf('./AIBA_UIFIXMA/') === 0) {
+          img.dataset.pathRetried = '1';
+          img.setAttribute('src', '../AIBA_UIFIXMA/' + rawSrc.slice('./AIBA_UIFIXMA/'.length));
+          return;
+        }
+        if (rawSrc.indexOf('../AIBA_UIFIXMA/') === 0) {
+          img.dataset.pathRetried = '1';
+          img.setAttribute('src', './AIBA_UIFIXMA/' + rawSrc.slice('../AIBA_UIFIXMA/'.length));
+          return;
+        }
+      }
+
+      img.onerror = null;
+      var safeLabel = String(label || 'AiBA PIM').replace(/[&<>"']/g, function (ch) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+      });
+      var color = accentHex || '#3b3fa0';
+      var isLogo = kind === 'logo';
+      var w = isLogo ? 160 : 600;
+      var h = isLogo ? 120 : 400;
+      var svg =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' +
+        '<rect width="' + w + '" height="' + h + '" rx="18" fill="' + color + '" fill-opacity="0.16"/>' +
+        '<text x="' + (w / 2) + '" y="' + (h / 2 + 8) + '" text-anchor="middle" font-family="Kanit,sans-serif" font-size="22" font-weight="600" fill="#1e1f4b">' + safeLabel + '</text>' +
+        '</svg>';
+      img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    };
+  </script>
+</head>
+<body id="top">
+
+  <!-- ========================================================================
+       1. FIXED TOP INSTITUTIONAL NAVBAR (5 MAIN MENUS + GO TO ET + UTILITIES)
+       ======================================================================== -->
+  <header class="site-navbar">
+    <nav class="navbar-inner" aria-label="เมนูนำทางหลัก">
+      <a href="index.html" class="navbar-brand" aria-label="ศูนย์ AiBA หน้าหลัก">
+        <img
+          src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/pim-logo.png"
+          alt="โลโก้สถาบันการจัดการปัญญาภิวัฒน์ PIM"
+          class="navbar-pim-logo"
+          onerror="handleImgError(this, 'PIM', '#047857', 'logo')"
+        />
+        <span class="brand-text-wrap">
+          <span class="brand-title">ศูนย์ AiBA</span>
+          <span class="brand-org">| PIM</span>
+        </span>
+      </a>
+
+      <ul class="navbar-menu">
+        <li>
+          <a href="index.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>หน้าหลัก</span>
+          </a>
+        </li>
+        <li>
+          <a href="aiba-connect.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+            <span>AiBA Connect</span>
+          </a>
+        </li>
+        <li>
+          <a href="tools.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <span>เครื่องมือช่วยงาน</span>
+          </a>
+        </li>
+        <li>
+          <a href="courses.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            <span>เรียนกับเรา</span>
+          </a>
+        </li>
+        <li>
+          <a href="contact.html" class="nav-link active" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>ติดต่อเรา</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="navbar-controls">
+        <a href="https://et.pim.ac.th/aiba-home/" target="_blank" rel="noopener" class="nav-et-btn" title="เข้าสู่เว็บไซต์คณะวิศวกรรมศาสตร์และเทคโนโลยี (ET PIM)" aria-label="GO TO ET เว็บไซต์คณะ ET PIM">
+          <img
+            src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/et.png"
+            alt="โลโก้ ET"
+            class="nav-et-icon"
+            onerror="handleImgError(this, 'ET', '#b91c2e', 'logo')"
+          />
+          <span class="nav-et-text">GO TO ET</span>
+        </a>
+        <span class="nav-divider-v" aria-hidden="true"></span>
+        <button type="button" class="nav-util-btn" id="fontDecBtn" title="ลดขนาดตัวอักษร" aria-label="ลดขนาดตัวอักษร">A-</button>
+        <button type="button" class="nav-util-btn" id="fontIncBtn" title="เพิ่มขนาดตัวอักษร" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
+        <span class="nav-divider-v" aria-hidden="true"></span>
+        <button type="button" class="nav-util-btn" id="themeToggleBtn" title="สลับโหมดสว่างหรือมืด" aria-label="สลับโหมดสว่างหรือมืด">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <span id="themeText" class="theme-label-text">มืด</span>
+        </button>
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="เปิดหรือปิดเมนูนำทาง">
+          <svg id="hamburgerIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Responsive Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-label="เมนูนำทางบนมือถือ">
+      <div class="mobile-drawer-list">
+        <a href="index.html" class="mobile-drawer-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>หน้าหลัก</span>
+        </a>
+        <a href="aiba-connect.html" class="mobile-drawer-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+          <span>AiBA Connect</span>
+        </a>
+        <a href="tools.html" class="mobile-drawer-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span>เครื่องมือช่วยงาน</span>
+        </a>
+        <a href="courses.html" class="mobile-drawer-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span>เรียนกับเรา</span>
+        </a>
+        <a href="contact.html" class="mobile-drawer-link active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>ติดต่อเรา</span>
+        </a>
+        <a href="https://et.pim.ac.th/aiba-home/" target="_blank" rel="noopener" class="mobile-drawer-link mobile-drawer-et">
+          <img src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/et.png" alt="โลโก้ ET" class="nav-et-icon" onerror="handleImgError(this, 'ET', '#b91c2e', 'logo')" />
+          <span>GO TO ET</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. CONTACT HERO HEADER
+       ======================================================================== -->
+  <section class="contact-hero" aria-label="หัวข้อหน้าติดต่อเรา">
+    <div class="contact-hero-inner">
+      <div>
+        <span class="hero-eyebrow">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>Contact Us · ศูนย์ AiBA &amp; PIM</span>
+        </span>
+        <h1>ติดต่อศูนย์ปัญญาประดิษฐ์ AiBA</h1>
+        <p>สอบถามข้อมูลหลักสูตรอบรม การจัดเวิร์กชอปสำหรับองค์กร ความร่วมมือด้านวิจัยและนวัตกรรม AI หรือข้อเสนอแนะการใช้งานเครื่องมือ AiBA Connect</p>
+      </div>
+
+      <div class="hero-brand-card">
+        <img src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/aiba-logo.png" alt="โลโก้ศูนย์ AiBA" onerror="handleImgError(this, 'AiBA', '#5230BB', 'logo')" />
+        <span style="width:1px;height:30px;background:rgba(30,31,75,0.18);" aria-hidden="true"></span>
+        <img src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/pim-logo.png" alt="โลโก้สถาบันการจัดการปัญญาภิวัฒน์ PIM" onerror="handleImgError(this, 'PIM', '#047857', 'logo')" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. CONTACT INFO + INQUIRY FORM + RESPONSIVE GOOGLE MAPS
+       ======================================================================== -->
+  <main class="contact-main">
+    <div class="contact-two-col">
+      <!-- LEFT COLUMN: Contact Details & Social Media -->
+      <section class="contact-card" aria-labelledby="contactInfoHeading">
+        <h2 class="card-section-title" id="contactInfoHeading">
+          <span class="card-title-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+          </span>
+          <span>ข้อมูลการติดต่อสถาบัน</span>
+        </h2>
+
+        <div class="info-item-list">
+          <div class="info-item">
+            <div class="info-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <strong>ที่อยู่ศูนย์ AiBA และสถาบันการจัดการปัญญาภิวัฒน์ (PIM)</strong>
+              <p>85/1 หมู่ 2 ถ.แจ้งวัฒนะ ต.บางตลาด อ.ปากเกร็ด นนทบุรี 11120</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <strong>เบอร์โทรศัพท์</strong>
+              <p><a href="tel:028550000">0 2855 0000</a></p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            </div>
+            <div>
+              <strong>เว็บไซต์อย่างเป็นทางการ</strong>
+              <p>
+                <a href="https://www.pim.ac.th" target="_blank" rel="noopener">https://www.pim.ac.th</a><br />
+                <a href="https://et.pim.ac.th/aiba-home/" target="_blank" rel="noopener">https://et.pim.ac.th/aiba-home/ (ET · AiBA)</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <strong>เวลาทำการ</strong>
+              <p>วันจันทร์ – วันศุกร์ เวลา 08:30 – 17:30 น. (เว้นวันหยุดนักขัตฤกษ์)</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="social-block-title">ช่องทางโซเชียลมีเดียอย่างเป็นทางการ</h3>
+          <div class="social-buttons-grid">
+            <a href="https://www.facebook.com" target="_blank" rel="noopener" class="social-pill-btn social-fb" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              <span>Facebook</span>
+            </a>
+            <a href="https://www.youtube.com" target="_blank" rel="noopener" class="social-pill-btn social-yt" aria-label="YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+              <span>YouTube</span>
+            </a>
+            <a href="https://www.tiktok.com" target="_blank" rel="noopener" class="social-pill-btn social-tt" aria-label="TikTok">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+              <span>TikTok</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Contact Inquiry Form -->
+      <section class="contact-card" aria-labelledby="contactFormHeading">
+        <h2 class="card-section-title" id="contactFormHeading">
+          <span class="card-title-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </span>
+          <span>แบบฟอร์มติดต่อสอบถาม</span>
+        </h2>
+
+        <form id="contactForm" novalidate>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="contactName">ชื่อ-นามสกุล <span class="required-star">*</span></label>
+              <input
+                type="text"
+                id="contactName"
+                name="name"
+                class="form-control"
+                placeholder="กรอกชื่อและนามสกุลของคุณ"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="contactEmail">อีเมล <span class="required-star">*</span></label>
+              <input
+                type="email"
+                id="contactEmail"
+                name="email"
+                class="form-control"
+                placeholder="example@email.com"
+                required
+              />
+            </div>
+
+            <div class="form-field full">
+              <label for="contactSubject">หัวข้อ <span class="required-star">*</span></label>
+              <input
+                type="text"
+                id="contactSubject"
+                name="subject"
+                class="form-control"
+                placeholder="เช่น สอบถามหลักสูตรอบรม AI, ขอจัดเวิร์กชอปองค์กร, สอบถามเครื่องมือ AiBA Connect"
+                required
+              />
+            </div>
+
+            <div class="form-field full">
+              <label for="contactMessage">ข้อความ <span class="required-star">*</span></label>
+              <textarea
+                id="contactMessage"
+                name="message"
+                class="form-control"
+                placeholder="พิมพ์รายละเอียดคำถามหรือเรื่องที่ต้องการติดต่อศูนย์ AiBA..."
+                required
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="form-submit-row">
+            <span class="form-privacy-note">* กรุณากรอกข้อมูลให้ครบทุกช่องเพื่อให้เจ้าหน้าที่ติดต่อกลับได้สะดวก</span>
+            <button type="submit" class="btn-submit-form" id="submitContactBtn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <span>ส่งข้อความติดต่อ</span>
+            </button>
+          </div>
+
+          <!-- Confirmation Alert -->
+          <div class="form-success-alert" id="formSuccessAlert" role="status" aria-live="polite">
+            <span class="success-check-circle" aria-hidden="true">✓</span>
+            <div>
+              <h4>ส่งข้อความติดต่อเรียบร้อยแล้ว!</h4>
+              <p id="formSuccessDetail">ขอบคุณที่ติดต่อศูนย์ปัญญาประดิษฐ์ AiBA · PIM เจ้าหน้าที่จะตรวจสอบข้อมูลและติดต่อกลับไปยังอีเมลของคุณโดยเร็วที่สุด</p>
+            </div>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- RESPONSIVE GOOGLE MAPS SECTION -->
+    <section class="contact-card" aria-labelledby="mapSectionHeading">
+      <div class="map-card-header">
+        <h2 class="card-section-title" id="mapSectionHeading" style="border:none;padding:0;margin:0;">
+          <span class="card-title-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
+          </span>
+          <span>แผนที่สถาบันการจัดการปัญญาภิวัฒน์ (PIM) แจ้งวัฒนะ</span>
+        </h2>
+
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Panyapiwat+Institute+of+Management+85/1+Chaeng+Watthana+Nonthaburi"
+          target="_blank"
+          rel="noopener"
+          class="btn-map-external"
+        >
+          <span>เปิดใน Google Maps</span>
+          <span>↗</span>
+        </a>
+      </div>
+
+      <div class="map-embed-wrap">
+        <iframe
+          title="แผนที่ตั้งสถาบันการจัดการปัญญาภิวัฒน์ (PIM) ถนนแจ้งวัฒนะ นนทบุรี"
+          src="https://maps.google.com/maps?q=Panyapiwat%20Institute%20of%20Management%2085/1%20Chaeng%20Watthana%20Rd,%20Bang%20Talat,%20Pak%20Kret,%20Nonthaburi%2011120&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       4. INSTITUTIONAL FOOTER (UNIFIED ACROSS ALL 5 PAGES)
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-row">
+            <div class="footer-logo-badge">
+              <img
+                src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/aiba-logo.png"
+                alt="โลโก้ศูนย์ AiBA"
+                onerror="handleImgError(this, 'AiBA', '#5230BB', 'logo')"
+              />
+              <span style="width:1px;height:22px;background:rgba(30,31,75,0.16);" aria-hidden="true"></span>
+              <img
+                src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/pim-logo.png"
+                alt="โลโก้สถาบันการจัดการปัญญาภิวัฒน์ (PIM)"
+                onerror="handleImgError(this, 'PIM', '#047857', 'logo')"
+              />
+            </div>
+          </div>
+          <h3 class="footer-title">ศูนย์ AiBA · Artificial Intelligence Beyond Academy</h3>
+          <p class="footer-subtitle">
+            ศูนย์ปัญญาประดิษฐ์ (AI Center PIM) คณะวิศวกรรมศาสตร์และเทคโนโลยี<br />
+            สถาบันการจัดการปัญญาภิวัฒน์ (Panyapiwat Institute of Management)
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-title">สถาบันการจัดการปัญญาภิวัฒน์ (PIM)</h3>
+          <ul class="footer-contact-list">
+            <li class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>85/1 หมู่ 2 ถ.แจ้งวัฒนะ ต.บางตลาด อ.ปากเกร็ด นนทบุรี 11120</span>
+            </li>
+            <li class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>โทร. 0 2855 0000</span>
+            </li>
+            <li class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              <a href="https://www.pim.ac.th" target="_blank" rel="noopener">www.pim.ac.th</a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">ติดตามข่าวสารและกิจกรรม</h3>
+          <p class="footer-subtitle">ช่องทางติดต่อสื่อสารอย่างเป็นทางการของศูนย์ AiBA และ PIM</p>
+          <div class="footer-socials" aria-label="โซเชียลมีเดีย">
+            <a href="https://www.facebook.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Facebook">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="https://www.youtube.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="YouTube">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+            </a>
+            <a href="https://www.tiktok.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="TikTok">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </a>
+            <a href="https://et.pim.ac.th/aiba-home/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="เว็บไซต์ ET PIM">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <hr class="footer-hr" />
+
+      <div class="footer-bottom">
+        <div class="footer-nav-links">
+          <a href="index.html" class="footer-verify-link">หน้าหลัก</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a href="aiba-connect.html" class="footer-verify-link">AiBA Connect</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a href="tools.html" class="footer-verify-link">เครื่องมือช่วยงาน</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a href="courses.html" class="footer-verify-link">เรียนกับเรา</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a href="contact.html" class="footer-verify-link">ติดต่อเรา</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a href="https://et.pim.ac.th/aiba-home/" target="_blank" rel="noopener" class="footer-verify-link">GO TO ET ↗</a>
+        </div>
+        <p class="footer-copyright">© 2569 ศูนย์ AiBA — สถาบันการจัดการปัญญาภิวัฒน์ (PIM) | ALL RIGHTS RESERVED</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       5. FLOATING BOTTOM-RIGHT UTILITY CLUSTER
+       ======================================================================== -->
+  <div class="floating-cluster">
+    <button type="button" class="fab-btn fab-top" id="backToTopBtn" title="กลับขึ้นด้านบน" aria-label="กลับขึ้นด้านบน">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+    <button type="button" class="fab-btn fab-palette" id="themePaletteBtn" title="เปลี่ยนธีมสีและโหมดหน้าจอ" aria-expanded="false" aria-controls="themePopover" aria-label="เลือกธีมสี">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+    </button>
+  </div>
+
+  <!-- Color Theme & Mode Popover -->
+  <div class="theme-popover" id="themePopover" role="dialog" aria-label="ตั้งค่าธีมสีและโหมดหน้าจอ">
+    <div class="theme-popover-title">
+      <span>ปรับแต่งธีมสีหน้าเว็บ</span>
+      <button type="button" id="closeThemePopover" aria-label="ปิดหน้าต่างธีมสี" style="font-size:0.9rem;color:var(--text-muted);">✕</button>
+    </div>
+    <div class="theme-swatch-grid">
+      <button type="button" class="theme-swatch active" data-color-choice="indigo" style="background:linear-gradient(135deg,#5230BB,#3b3fa0);" title="ม่วง-คราม (ค่าเริ่มต้น)" aria-label="ธีมสีม่วงคราม">✓</button>
+      <button type="button" class="theme-swatch" data-color-choice="ocean" style="background:linear-gradient(135deg,#1e40af,#2563eb);" title="น้ำเงินเทคโนโลยี" aria-label="ธีมสีน้ำเงินเทคโนโลยี"></button>
+      <button type="button" class="theme-swatch" data-color-choice="emerald" style="background:linear-gradient(135deg,#065f46,#047857);" title="เขียว PIM" aria-label="ธีมสีเขียว PIM"></button>
+      <button type="button" class="theme-swatch" data-color-choice="violet" style="background:linear-gradient(135deg,#6d28d9,#ff6b6b);" title="AiBA ไวโอเล็ต" aria-label="ธีมสี AiBA ไวโอเล็ต"></button>
+    </div>
+    <div class="theme-mode-row">
+      <button type="button" class="theme-mode-btn active" data-mode-choice="light">☀ สว่าง</button>
+      <button type="button" class="theme-mode-btn" data-mode-choice="dark">🌙 มืด</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       6. VANILLA JAVASCRIPT — CONTACT FORM SUBMISSION, THEME & FONT SCALE
+       ======================================================================== -->
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+
+      /* A. DARK/LIGHT MODE + COLOR PALETTE */
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeText = document.getElementById('themeText');
+      const themeIcon = document.getElementById('themeIcon');
+      const themePaletteBtn = document.getElementById('themePaletteBtn');
+      const themePopover = document.getElementById('themePopover');
+      const closeThemePopover = document.getElementById('closeThemePopover');
+      const swatchBtns = document.querySelectorAll('[data-color-choice]');
+      const modeBtns = document.querySelectorAll('[data-mode-choice]');
+
+      function applyTheme(theme) {
+        const next = theme === 'dark' ? 'dark' : 'light';
+        htmlEl.setAttribute('data-theme', next);
+        try { localStorage.setItem('aiba:newui:theme', next); } catch (e) {}
+
+        if (next === 'dark') {
+          themeText.textContent = 'สว่าง';
+          themeIcon.innerHTML =
+            '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>';
+        } else {
+          themeText.textContent = 'มืด';
+          themeIcon.innerHTML = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+        }
+
+        modeBtns.forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-mode-choice') === next);
+        });
+      }
+
+      function applyColor(colorName) {
+        const allowed = ['indigo', 'ocean', 'emerald', 'violet'];
+        const next = allowed.includes(colorName) ? colorName : 'indigo';
+        htmlEl.setAttribute('data-color', next);
+        try { localStorage.setItem('aiba:newui:color', next); } catch (e) {}
+
+        swatchBtns.forEach((btn) => {
+          const isMatch = btn.getAttribute('data-color-choice') === next;
+          btn.classList.toggle('active', isMatch);
+          btn.textContent = isMatch ? '✓' : '';
+        });
+      }
+
+      let savedTheme = 'light';
+      let savedColor = 'indigo';
+      try {
+        savedTheme = localStorage.getItem('aiba:newui:theme') || localStorage.getItem('aiba:theme') || 'light';
+        savedColor = localStorage.getItem('aiba:newui:color') || 'indigo';
+      } catch (e) {}
+
+      applyTheme(savedTheme);
+      applyColor(savedColor);
+
+      themeToggleBtn.addEventListener('click', () => {
+        applyTheme(htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+      });
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => applyTheme(btn.getAttribute('data-mode-choice')));
+      });
+      swatchBtns.forEach((btn) => {
+        btn.addEventListener('click', () => applyColor(btn.getAttribute('data-color-choice')));
+      });
+      themePaletteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = themePopover.classList.toggle('open');
+        themePaletteBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+      closeThemePopover.addEventListener('click', () => {
+        themePopover.classList.remove('open');
+        themePaletteBtn.setAttribute('aria-expanded', 'false');
+      });
+      document.addEventListener('click', (e) => {
+        if (!themePopover.contains(e.target) && e.target !== themePaletteBtn) {
+          themePopover.classList.remove('open');
+          themePaletteBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      /* B. ACCESSIBILITY FONT SIZE CONTROLLER (A- / A+) */
+      const fontIncBtn = document.getElementById('fontIncBtn');
+      const fontDecBtn = document.getElementById('fontDecBtn');
+      const fontSizes = [15, 16, 18, 20];
+      let fontIdx = 1;
+      try {
+        const storedIdx = parseInt(localStorage.getItem('aiba:newui:fontIdx'), 10);
+        if (!isNaN(storedIdx) && storedIdx >= 0 && storedIdx < fontSizes.length) fontIdx = storedIdx;
+      } catch (e) {}
+
+      function applyFontSize(idx) {
+        fontIdx = Math.max(0, Math.min(fontSizes.length - 1, idx));
+        htmlEl.style.fontSize = fontSizes[fontIdx] + 'px';
+        fontDecBtn.disabled = fontIdx === 0;
+        fontIncBtn.disabled = fontIdx === fontSizes.length - 1;
+        try { localStorage.setItem('aiba:newui:fontIdx', String(fontIdx)); } catch (e) {}
+      }
+      applyFontSize(fontIdx);
+      fontIncBtn.addEventListener('click', () => applyFontSize(fontIdx + 1));
+      fontDecBtn.addEventListener('click', () => applyFontSize(fontIdx - 1));
+
+      /* C. MOBILE MENU DRAWER */
+      const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const hamburgerIcon = document.getElementById('hamburgerIcon');
+
+      function setDrawerOpen(open) {
+        mobileDrawer.classList.toggle('open', open);
+        mobileMenuToggle.setAttribute('aria-expanded', String(open));
+        hamburgerIcon.innerHTML = open
+          ? '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
+          : '<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>';
+      }
+      mobileMenuToggle.addEventListener('click', () => {
+        setDrawerOpen(!mobileDrawer.classList.contains('open'));
+      });
+      mobileDrawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setDrawerOpen(false));
+      });
+
+      /* D. CONTACT FORM VALIDATION & CONFIRMATION */
+      const contactForm = document.getElementById('contactForm');
+      const formSuccessAlert = document.getElementById('formSuccessAlert');
+      const formSuccessDetail = document.getElementById('formSuccessDetail');
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('contactName');
+        const emailInput = document.getElementById('contactEmail');
+        const subjectInput = document.getElementById('contactSubject');
+        const messageInput = document.getElementById('contactMessage');
+
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim();
+        const subject = subjectInput.value.trim();
+        const message = messageInput.value.trim();
+
+        if (!name || !email || !subject || !message) {
+          if (!name) nameInput.focus();
+          else if (!email) emailInput.focus();
+          else if (!subject) subjectInput.focus();
+          else messageInput.focus();
+          contactForm.reportValidity();
+          return;
+        }
+
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        if (!emailOk) {
+          emailInput.setCustomValidity('กรุณากรอกรูปแบบอีเมลให้ถูกต้อง');
+          emailInput.reportValidity();
+          emailInput.setCustomValidity('');
+          return;
+        }
+
+        formSuccessDetail.textContent =
+          'ขอบคุณคุณ ' + name + ' ที่ส่งข้อความหัวข้อ “' + subject + '” มายังศูนย์ AiBA · PIM เจ้าหน้าที่จะตอบกลับไปยังอีเมล ' + email + ' โดยเร็วที่สุด';
+        formSuccessAlert.classList.add('visible');
+        contactForm.reset();
+        formSuccessAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      /* E. BACK TO TOP */
+      const backToTopBtn = document.getElementById('backToTopBtn');
+      window.addEventListener('scroll', () => {
+        backToTopBtn.classList.toggle('visible', (window.scrollY || window.pageYOffset) > 320);
+      }, { passive: true });
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>
