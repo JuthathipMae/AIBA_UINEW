@@ -6,15 +6,15 @@
   <title>เรียนกับเรา — หลักสูตรอบรมและเวิร์กชอป AI | ศูนย์ AiBA · PIM</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     /* ==========================================================================
        1. DESIGN TOKENS — INSTITUTIONAL THEME + AiBA COURSES
        ========================================================================== */
     :root {
-      --font-heading: 'Kanit', sans-serif;
-      --font-body: 'Sarabun', 'Kanit', sans-serif;
+      --font-heading: 'Kanit', 'Prompt', sans-serif;
+      --font-body: 'Prompt', 'Kanit', sans-serif;
 
       /* Primary Theme Palette (Default: Royal Indigo-Purple) */
       --nav-bg: #5230BB;
@@ -61,7 +61,7 @@
       --nav-height: 64px;
       --radius-md: 12px;
       --radius-lg: 16px;
-      --radius-xl: 20px;
+      --radius-xl: 18px;
       --radius-pill: 999px;
     }
 
@@ -296,37 +296,32 @@
       flex-shrink: 0;
     }
 
-    .nav-et-btn {
+    /* GO TO ET Image Button (ปุ่มGo To ET.png) */
+    .nav-et-img-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.42rem;
-      height: 35px;
-      padding: 0 0.82rem 0 0.62rem;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--et-red) 0%, var(--et-red-light) 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
-      color: #ffffff;
-      font-family: var(--font-heading);
-      font-size: 0.81rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-    }
-
-    .nav-et-btn:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.08);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
-      border-color: #fde68a;
-    }
-
-    .nav-et-icon {
-      height: 18px;
-      width: auto;
-      object-fit: contain;
+      justify-content: center;
+      height: 42px;
+      padding: 2px 0;
+      border-radius: 10px;
+      background: transparent;
       flex-shrink: 0;
+      transition: transform 0.22s ease, filter 0.22s ease;
+    }
+
+    .nav-et-img-link:hover {
+      transform: translateY(-1px) scale(1.04);
+      filter: brightness(1.08) drop-shadow(0 5px 12px rgba(0, 0, 0, 0.34));
+    }
+
+    .nav-et-img {
+      height: 38px;
+      width: auto;
+      max-width: 152px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.28));
+      transition: height 0.2s ease;
     }
 
     .nav-util-btn {
@@ -442,11 +437,24 @@
       flex-shrink: 0;
     }
 
-    .mobile-drawer-et {
-      background: linear-gradient(135deg, var(--et-red) 0%, var(--et-red-light) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.45);
+    .mobile-drawer-et-img {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       justify-content: center;
-      font-weight: 600;
+      padding: 0.42rem 0.75rem;
+    }
+
+    .mobile-drawer-et-img:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .mobile-et-img {
+      height: 36px;
+      width: auto;
+      max-width: 155px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
     }
 
     /* ==========================================================================
@@ -556,10 +564,10 @@
     }
 
     /* ==========================================================================
-       5. FILTER TOOLBAR & 3-COLUMN COURSE CARDS GRID
+       5. FILTER TOOLBAR & 4-COLUMN COURSE CARDS GRID
        ========================================================================== */
     .courses-main {
-      max-width: min(1340px, 95%);
+      max-width: min(1440px, 96%);
       margin: -2.6rem auto 3rem;
       padding: 0 1rem;
       position: relative;
@@ -742,11 +750,11 @@
       font-weight: 600;
     }
 
-    /* 3-Column Course Grid */
+    /* 4-Column Course Grid */
     .courses-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.35rem;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.15rem;
     }
 
     .course-card {
@@ -788,41 +796,46 @@
 
     .course-badges-top {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      right: 10px;
+      top: 8px;
+      left: 8px;
+      right: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.4rem;
+      gap: 0.35rem;
       pointer-events: none;
     }
 
     .course-cat-pill {
-      padding: 0.22rem 0.68rem;
+      padding: 0.2rem 0.6rem;
       border-radius: var(--radius-pill);
       background: rgba(24, 29, 56, 0.84);
       backdrop-filter: blur(5px);
       color: #ffffff;
       font-family: var(--font-heading);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 500;
       border: 1px solid rgba(255, 255, 255, 0.22);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 72%;
     }
 
     .course-year-pill {
-      padding: 0.2rem 0.6rem;
+      padding: 0.18rem 0.54rem;
       border-radius: var(--radius-pill);
       background: rgba(255, 255, 255, 0.94);
       color: #1e1f4b;
       font-family: var(--font-heading);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+      flex-shrink: 0;
     }
 
     .course-body {
-      padding: 1.15rem 1.2rem 1.25rem;
+      padding: 0.95rem 1rem 1.05rem;
       display: flex;
       flex-direction: column;
       flex-grow: 1;
@@ -832,18 +845,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.5rem;
+      gap: 0.4rem;
+      margin-bottom: 0.45rem;
     }
 
     .format-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.32rem;
-      padding: 0.2rem 0.65rem;
+      gap: 0.28rem;
+      padding: 0.18rem 0.58rem;
       border-radius: var(--radius-pill);
       font-family: var(--font-heading);
-      font-size: 0.76rem;
+      font-size: 0.73rem;
       font-weight: 600;
     }
 
@@ -860,18 +873,19 @@
     .course-students {
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
+      gap: 0.26rem;
       font-family: var(--font-heading);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
+      white-space: nowrap;
     }
 
     .course-title {
-      font-size: 1.07rem;
+      font-size: 0.98rem;
       font-weight: 600;
       color: var(--text-heading);
-      margin-bottom: 0.65rem;
-      line-height: 1.4;
+      margin-bottom: 0.55rem;
+      line-height: 1.38;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -882,23 +896,23 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.42rem;
-      margin-bottom: 1.1rem;
+      gap: 0.36rem;
+      margin-bottom: 0.9rem;
       flex-grow: 1;
     }
 
     .course-meta-item {
       display: flex;
       align-items: flex-start;
-      gap: 0.48rem;
-      font-size: 0.87rem;
+      gap: 0.42rem;
+      font-size: 0.82rem;
       color: var(--text-secondary);
       line-height: 1.48;
     }
 
     .course-meta-item svg {
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       color: var(--primary);
       flex-shrink: 0;
       margin-top: 3px;
@@ -909,12 +923,12 @@
     }
 
     .course-footer {
-      padding-top: 0.9rem;
+      padding-top: 0.78rem;
       border-top: 1px dashed var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.65rem;
+      gap: 0.55rem;
     }
 
     .course-status-btn {
@@ -922,11 +936,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
-      padding: 0.62rem 1rem;
+      gap: 0.4rem;
+      padding: 0.54rem 0.85rem;
       border-radius: 10px;
       font-family: var(--font-heading);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       font-weight: 600;
       transition: all 0.2s ease;
     }
@@ -1106,7 +1120,14 @@
     }
 
     .modal-alert-ok.visible {
-      display: block;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .modal-alert-ok svg {
+      flex-shrink: 0;
+      margin-top: 2px;
     }
 
     /* ==========================================================================
@@ -1406,6 +1427,12 @@
     /* ==========================================================================
        8. RESPONSIVE BREAKPOINTS
        ========================================================================== */
+    @media (max-width: 1280px) {
+      .courses-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
     @media (max-width: 1220px) {
       .nav-link {
         padding: 0.4rem 0.58rem;
@@ -1423,9 +1450,6 @@
       .mobile-menu-toggle {
         display: inline-flex;
       }
-      .courses-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
       .filter-dropdowns-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -1434,6 +1458,9 @@
     @media (max-width: 960px) {
       .navbar-pim-logo {
         height: 36px;
+      }
+      .courses-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
       .footer-grid {
         grid-template-columns: 1fr;
@@ -1455,14 +1482,12 @@
       .brand-title {
         font-size: 0.94rem;
       }
-      .nav-et-btn {
-        height: 32px;
-        padding: 0 0.55rem;
-        font-size: 0.72rem;
-        gap: 0.28rem;
+      .nav-et-img-link {
+        height: 34px;
       }
-      .nav-et-icon {
-        height: 14px;
+      .nav-et-img {
+        height: 30px;
+        max-width: 112px;
       }
       .nav-util-btn {
         height: 32px;
@@ -1484,7 +1509,6 @@
         padding: 1.05rem;
       }
       .filter-dropdowns-grid,
-      .courses-grid,
       .modal-info-grid,
       .mobile-drawer-list {
         grid-template-columns: 1fr;
@@ -1502,9 +1526,16 @@
       }
     }
 
+    @media (max-width: 640px) {
+      .courses-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 430px) {
-      .nav-et-text {
-        display: none;
+      .nav-et-img {
+        height: 26px;
+        max-width: 90px;
       }
       .navbar-pim-logo {
         height: 28px;
@@ -1577,6 +1608,34 @@
         '</svg>';
       img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     };
+
+    window.handleEtBtnError = function (img) {
+      if (!img) return;
+      var rawSrc = img.getAttribute('src') || '';
+      if (!img.dataset.pathRetried) {
+        if (rawSrc.indexOf('./AIBA_UIFIXMA/') === 0) {
+          img.dataset.pathRetried = '1';
+          window.__aibaUseParentPath = true;
+          img.setAttribute('src', '../AIBA_UIFIXMA/' + rawSrc.slice('./AIBA_UIFIXMA/'.length));
+          return;
+        }
+        if (rawSrc.indexOf('../AIBA_UIFIXMA/') === 0) {
+          img.dataset.pathRetried = '1';
+          img.setAttribute('src', './AIBA_UIFIXMA/' + rawSrc.slice('../AIBA_UIFIXMA/'.length));
+          return;
+        }
+      }
+      img.onerror = null;
+      var etSvg =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="156" height="42" viewBox="0 0 156 42">' +
+        '<defs><linearGradient id="etg" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0%" stop-color="#b91c2e"/><stop offset="100%" stop-color="#dc2638"/>' +
+        '</linearGradient></defs>' +
+        '<rect x="1" y="2" width="154" height="38" rx="19" fill="url(#etg)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.5"/>' +
+        '<text x="78" y="26" text-anchor="middle" font-family="Kanit,sans-serif" font-size="15" font-weight="700" fill="#ffffff" letter-spacing="0.8">ET | GO TO ET</text>' +
+        '</svg>';
+      img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(etSvg);
+    };
   </script>
 </head>
 <body id="top">
@@ -1633,14 +1692,13 @@
       </ul>
 
       <div class="navbar-controls">
-        <a href="https://et.pim.ac.th/aiba-home/" target="_blank" rel="noopener" class="nav-et-btn" title="เข้าสู่เว็บไซต์คณะวิศวกรรมศาสตร์และเทคโนโลยี (ET PIM)" aria-label="GO TO ET เว็บไซต์คณะ ET PIM">
+        <a href="https://et.pim.ac.th/aiba-home/" target="_blank" rel="noopener" class="nav-et-img-link" title="เข้าสู่เว็บไซต์คณะวิศวกรรมศาสตร์และเทคโนโลยี (ET PIM)" aria-label="GO TO ET เว็บไซต์คณะ ET PIM">
           <img
-            src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/et.png"
-            alt="โลโก้ ET"
-            class="nav-et-icon"
-            onerror="handleImgError(this, 'ET', '#b91c2e', 'logo')"
+            src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/ปุ่มGo To ET.png"
+            alt="GO TO ET"
+            class="nav-et-img"
+            onerror="handleEtBtnError(this)"
           />
-          <span class="nav-et-text">GO TO ET</span>
         </a>
         <span class="nav-divider-v" aria-hidden="true"></span>
         <button type="button" class="nav-util-btn" id="fontDecBtn" title="ลดขนาดตัวอักษร" aria-label="ลดขนาดตัวอักษร">A-</button>
@@ -1683,9 +1741,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <span>ติดต่อเรา</span>
         </a>
-        <a href="https://et.pim.ac.th/aiba-home/" target="_blank" rel="noopener" class="mobile-drawer-link mobile-drawer-et">
-          <img src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/et.png" alt="โลโก้ ET" class="nav-et-icon" onerror="handleImgError(this, 'ET', '#b91c2e', 'logo')" />
-          <span>GO TO ET</span>
+        <a href="https://et.pim.ac.th/aiba-home/" target="_blank" rel="noopener" class="mobile-drawer-link mobile-drawer-et-img" aria-label="GO TO ET เว็บไซต์คณะ ET PIM">
+          <img src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/ปุ่มGo To ET.png" alt="GO TO ET" class="mobile-et-img" onerror="handleEtBtnError(this)" />
         </a>
       </div>
     </div>
@@ -1804,7 +1861,9 @@
        ======================================================================== -->
   <div class="modal-backdrop" id="courseModal" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
     <div class="modal-dialog">
-      <button type="button" class="modal-close-btn" id="closeCourseModal" aria-label="ปิดหน้าต่างรายละเอียดหลักสูตร">✕</button>
+      <button type="button" class="modal-close-btn" id="closeCourseModal" aria-label="ปิดหน้าต่างรายละเอียดหลักสูตร">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
       <div class="modal-cover">
         <img id="courseModalImg" src="" alt="" />
       </div>
@@ -1837,7 +1896,10 @@
           <a href="contact.html" class="btn-clear-filters" style="height:44px;">สอบถามเจ้าหน้าที่</a>
         </div>
         <div class="modal-alert-ok" id="modalRegAlert" role="status">
-          ✓ บันทึกความสนใจลงทะเบียนเรียบร้อยแล้ว! เจ้าหน้าที่ศูนย์ AiBA จะติดต่อกลับทางช่องทางที่แจ้งไว้ หรือติดต่อสอบถามเพิ่มเติมได้ที่หน้า "ติดต่อเรา"
+          <span style="display:inline-flex;align-items:flex-start;gap:0.45rem;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            <span>บันทึกความสนใจลงทะเบียนเรียบร้อยแล้ว! เจ้าหน้าที่ศูนย์ AiBA จะติดต่อกลับทางช่องทางที่แจ้งไว้ หรือติดต่อสอบถามเพิ่มเติมได้ที่หน้า "ติดต่อเรา"</span>
+          </span>
         </div>
       </div>
     </div>
@@ -1924,7 +1986,10 @@
           <span class="footer-sep" aria-hidden="true">|</span>
           <a href="contact.html" class="footer-verify-link">ติดต่อเรา</a>
           <span class="footer-sep" aria-hidden="true">|</span>
-          <a href="https://et.pim.ac.th/aiba-home/" target="_blank" rel="noopener" class="footer-verify-link">GO TO ET ↗</a>
+          <a href="https://et.pim.ac.th/aiba-home/" target="_blank" rel="noopener" class="footer-verify-link">
+            <span>GO TO ET</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+          </a>
         </div>
         <p class="footer-copyright">© 2569 ศูนย์ AiBA — สถาบันการจัดการปัญญาภิวัฒน์ (PIM) | ALL RIGHTS RESERVED</p>
       </div>
@@ -1947,17 +2012,27 @@
   <div class="theme-popover" id="themePopover" role="dialog" aria-label="ตั้งค่าธีมสีและโหมดหน้าจอ">
     <div class="theme-popover-title">
       <span>ปรับแต่งธีมสีหน้าเว็บ</span>
-      <button type="button" id="closeThemePopover" aria-label="ปิดหน้าต่างธีมสี" style="font-size:0.9rem;color:var(--text-muted);">✕</button>
+      <button type="button" id="closeThemePopover" aria-label="ปิดหน้าต่างธีมสี" style="display:inline-flex;align-items:center;justify-content:center;color:var(--text-muted);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
     </div>
     <div class="theme-swatch-grid">
-      <button type="button" class="theme-swatch active" data-color-choice="indigo" style="background:linear-gradient(135deg,#5230BB,#3b3fa0);" title="ม่วง-คราม (ค่าเริ่มต้น)" aria-label="ธีมสีม่วงคราม">✓</button>
+      <button type="button" class="theme-swatch active" data-color-choice="indigo" style="background:linear-gradient(135deg,#5230BB,#3b3fa0);" title="ม่วง-คราม (ค่าเริ่มต้น)" aria-label="ธีมสีม่วงคราม">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+      </button>
       <button type="button" class="theme-swatch" data-color-choice="ocean" style="background:linear-gradient(135deg,#1e40af,#2563eb);" title="น้ำเงินเทคโนโลยี" aria-label="ธีมสีน้ำเงินเทคโนโลยี"></button>
       <button type="button" class="theme-swatch" data-color-choice="emerald" style="background:linear-gradient(135deg,#065f46,#047857);" title="เขียว PIM" aria-label="ธีมสีเขียว PIM"></button>
       <button type="button" class="theme-swatch" data-color-choice="violet" style="background:linear-gradient(135deg,#6d28d9,#ff6b6b);" title="AiBA ไวโอเล็ต" aria-label="ธีมสี AiBA ไวโอเล็ต"></button>
     </div>
     <div class="theme-mode-row">
-      <button type="button" class="theme-mode-btn active" data-mode-choice="light">☀ สว่าง</button>
-      <button type="button" class="theme-mode-btn" data-mode-choice="dark">🌙 มืด</button>
+      <button type="button" class="theme-mode-btn active" data-mode-choice="light">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <span>สว่าง</span>
+      </button>
+      <button type="button" class="theme-mode-btn" data-mode-choice="dark">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <span>มืด</span>
+      </button>
     </div>
   </div>
 
@@ -2157,6 +2232,8 @@
         });
       }
 
+      const CHECK_ICON_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
       function applyColor(colorName) {
         const allowed = ['indigo', 'ocean', 'emerald', 'violet'];
         const next = allowed.includes(colorName) ? colorName : 'indigo';
@@ -2166,7 +2243,7 @@
         swatchBtns.forEach((btn) => {
           const isMatch = btn.getAttribute('data-color-choice') === next;
           btn.classList.toggle('active', isMatch);
-          btn.textContent = isMatch ? '✓' : '';
+          btn.innerHTML = isMatch ? CHECK_ICON_SVG : '';
         });
       }
 
@@ -2469,7 +2546,7 @@
 
       modalActionBtn.addEventListener('click', () => {
         modalRegAlert.classList.add('visible');
-        modalActionBtn.textContent = '✓ ลงทะเบียนเรียบร้อยแล้ว';
+        modalActionBtn.innerHTML = CHECK_ICON_SVG + '<span>ลงทะเบียนเรียบร้อยแล้ว</span>';
         modalActionBtn.disabled = true;
       });
 

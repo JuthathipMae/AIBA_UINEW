@@ -6,15 +6,15 @@
   <title>หน้าหลัก — ศูนย์ปัญญาประดิษฐ์ AiBA | AI Center PIM</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     /* ==========================================================================
        1. DESIGN TOKENS — INSTITUTIONAL THEME + AiBA CENTER
        ========================================================================== */
     :root {
-      --font-heading: 'Kanit', sans-serif;
-      --font-body: 'Sarabun', 'Kanit', sans-serif;
+      --font-heading: 'Kanit', 'Prompt', sans-serif;
+      --font-body: 'Prompt', 'Kanit', sans-serif;
 
       /* Primary Institutional Palette (Default: Royal Indigo-Purple) */
       --nav-bg: #5230BB;
@@ -50,7 +50,7 @@
       --nav-height: 64px;
       --radius-md: 12px;
       --radius-lg: 16px;
-      --radius-xl: 20px;
+      --radius-xl: 18px;
       --radius-pill: 999px;
     }
 
@@ -280,38 +280,32 @@
       flex-shrink: 0;
     }
 
-    /* GO TO ET Featured Pill Button */
-    .nav-et-btn {
+    /* GO TO ET Image Button (ปุ่มGo To ET.png) */
+    .nav-et-img-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.42rem;
-      height: 35px;
-      padding: 0 0.82rem 0 0.62rem;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--et-red) 0%, var(--et-red-light) 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
-      color: #ffffff;
-      font-family: var(--font-heading);
-      font-size: 0.81rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-    }
-
-    .nav-et-btn:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.08);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
-      border-color: #fde68a;
-    }
-
-    .nav-et-icon {
-      height: 18px;
-      width: auto;
-      object-fit: contain;
+      justify-content: center;
+      height: 48px;
+      padding: 2px 0;
+      border-radius: 10px;
+      background: transparent;
       flex-shrink: 0;
+      transition: transform 0.22s ease, filter 0.22s ease;
+    }
+
+    .nav-et-img-link:hover {
+      transform: translateY(-1px) scale(1.04);
+      filter: brightness(1.08) drop-shadow(0 5px 12px rgba(0, 0, 0, 0.34));
+    }
+
+    .nav-et-img {
+      height: 46px;
+      width: auto;
+      max-width: 200px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.28));
+      transition: height 0.2s ease;
     }
 
     .nav-util-btn {
@@ -427,11 +421,24 @@
       flex-shrink: 0;
     }
 
-    .mobile-drawer-et {
-      background: linear-gradient(135deg, var(--et-red) 0%, var(--et-red-light) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.45);
+    .mobile-drawer-et-img {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       justify-content: center;
-      font-weight: 600;
+      padding: 0.42rem 0.75rem;
+    }
+
+    .mobile-drawer-et-img:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .mobile-et-img {
+      height: 46px;
+      width: auto;
+      max-width: 200px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
     }
 
     /* ==========================================================================
@@ -861,6 +868,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 0.5rem;
       font-family: var(--font-heading);
       font-size: 0.82rem;
@@ -874,74 +882,173 @@
       gap: 0.35rem;
     }
 
-    /* --- 5B. #AiBA NEWS 3-COLUMN GRID --- */
+    .video-mute-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.78rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    [data-theme="dark"] .video-mute-btn {
+      color: #c7d2fe;
+    }
+
+    .video-mute-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* --- 5B. #AiBA NEWS HORIZONTAL 3-COLUMN INFINITE LOOP CAROUSEL --- */
     .news-section-header {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 0.85rem;
+      padding-bottom: 0.75rem;
       margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--text-heading);
+    }
+
+    [data-theme="dark"] .news-section-header {
+      border-bottom-color: rgba(165, 180, 252, 0.38);
     }
 
     .news-heading-group {
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
+      gap: 0.2rem;
     }
 
     .news-hashtag {
       font-family: var(--font-heading);
-      font-size: clamp(1.55rem, 2.5vw, 2.05rem);
-      font-weight: 700;
-      color: var(--primary);
+      font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+      font-weight: 600;
+      color: var(--text-heading);
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-    }
-
-    [data-theme="dark"] .news-hashtag {
-      color: #a5b4fc;
+      gap: 0.55rem;
+      letter-spacing: 0.015em;
     }
 
     .news-hashtag-badge {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.22rem 0.72rem;
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 0.2rem 0.68rem;
       border-radius: var(--radius-pill);
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      color: #ffffff;
+      background: var(--surface-tint);
+      color: var(--primary);
     }
 
-    .news-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.35rem;
+    [data-theme="dark"] .news-hashtag-badge {
+      color: #c7d2fe;
+    }
+
+    .news-header-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .news-autoplay-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.36rem;
+      padding: 0.36rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text-secondary);
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-card);
+      transition: all 0.2s ease;
+    }
+
+    .news-autoplay-btn:hover,
+    .news-autoplay-btn.is-playing {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    [data-theme="dark"] .news-autoplay-btn:hover,
+    [data-theme="dark"] .news-autoplay-btn.is-playing {
+      color: #c7d2fe;
+    }
+
+    .news-carousel-shell {
+      position: relative;
+      --news-visible: 4;
+      --news-gap: 18px;
+    }
+
+    .news-carousel-viewport {
+      overflow: hidden;
+      padding: 6px 2px 14px;
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .news-carousel-viewport.is-dragging {
+      cursor: grabbing;
+    }
+
+    .news-carousel-track {
+      display: flex;
+      gap: var(--news-gap);
+      will-change: transform;
+      align-items: stretch;
     }
 
     .news-card {
+      flex: 0 0 calc((100% - (var(--news-visible) - 1) * var(--news-gap)) / var(--news-visible));
+      min-width: 0;
       background: var(--surface);
-      border: 1.5px solid var(--border-soft);
-      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      border-bottom: 3px solid transparent;
+      border-radius: 12px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       box-shadow: var(--shadow-card);
       transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+      cursor: pointer;
     }
 
     .news-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       box-shadow: var(--shadow-card-hover);
-      border-color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .news-card-date {
+      padding: 0.72rem 0.95rem 0.56rem;
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      background: var(--surface);
     }
 
     .news-thumb {
       position: relative;
       width: 100%;
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 16 / 10;
       background: var(--surface-soft);
       overflow: hidden;
+      border-top: 1px solid var(--border-soft);
       border-bottom: 1px solid var(--border-soft);
     }
 
@@ -949,6 +1056,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      pointer-events: none;
       transition: transform 0.4s ease;
     }
 
@@ -956,77 +1064,91 @@
       transform: scale(1.04);
     }
 
-    .news-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      padding: 0.24rem 0.72rem;
-      border-radius: var(--radius-pill);
-      background: rgba(24, 29, 56, 0.82);
-      backdrop-filter: blur(6px);
-      color: #ffffff;
-      font-family: var(--font-heading);
-      font-size: 0.74rem;
-      font-weight: 500;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
     .news-body {
-      padding: 1.15rem 1.2rem 1.25rem;
+      padding: 0.92rem 1rem 1.1rem;
       display: flex;
       flex-direction: column;
       flex-grow: 1;
     }
 
-    .news-meta {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-family: var(--font-heading);
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-bottom: 0.4rem;
-    }
-
     .news-title {
-      font-size: 1.06rem;
+      font-family: var(--font-heading);
+      font-size: 1rem;
       font-weight: 600;
       color: var(--text-heading);
-      margin-bottom: 0.45rem;
-      line-height: 1.4;
+      margin-bottom: 0.42rem;
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .news-excerpt {
-      font-size: 0.9rem;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
       color: var(--text-secondary);
       line-height: 1.62;
-      margin-bottom: 1rem;
       flex-grow: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
-    .news-read-btn {
+    /* Overlay Prev / Next Navigation Buttons */
+    .news-nav-btn {
+      position: absolute;
+      top: 42%;
+      transform: translateY(-50%);
+      z-index: 8;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(24, 29, 56, 0.72);
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      color: #ffffff;
       display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 0.56rem 0.95rem;
-      border-radius: 10px;
-      background: var(--surface-tint);
-      color: var(--primary);
-      font-family: var(--font-heading);
-      font-size: 0.87rem;
-      font-weight: 600;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 18px rgba(15, 18, 37, 0.28);
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
 
-    [data-theme="dark"] .news-read-btn {
-      color: #c7d2fe;
-    }
-
-    .news-card:hover .news-read-btn,
-    .news-read-btn:hover {
+    .news-nav-btn:hover {
       background: var(--primary);
+      border-color: #ffffff;
       color: #ffffff;
+      transform: translateY(-50%) scale(1.07);
+    }
+
+    .news-nav-btn.prev { left: 10px; }
+    .news-nav-btn.next { right: 10px; }
+
+    .news-carousel-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      margin-top: 0.6rem;
+    }
+
+    .news-dot-btn {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--border);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .news-dot-btn.active {
+      width: 26px;
+      background: var(--primary);
+    }
+
+    [data-theme="dark"] .news-dot-btn.active {
+      background: #a5b4fc;
     }
 
     /* --- 5C. VISION & MISSION SECTION --- */
@@ -1689,6 +1811,13 @@
     /* ==========================================================================
        9. RESPONSIVE BREAKPOINTS
        ========================================================================== */
+    @media (max-width: 1280px) {
+      .news-carousel-shell {
+        --news-visible: 3;
+        --news-gap: 18px;
+      }
+    }
+
     @media (max-width: 1220px) {
       .nav-link {
         padding: 0.4rem 0.58rem;
@@ -1710,9 +1839,6 @@
         grid-template-columns: 1fr;
         gap: 1.6rem;
       }
-      .news-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
       .mission-grid {
         grid-template-columns: 1fr;
       }
@@ -1721,6 +1847,10 @@
     @media (max-width: 960px) {
       .navbar-pim-logo {
         height: 36px;
+      }
+      .news-carousel-shell {
+        --news-visible: 2;
+        --news-gap: 16px;
       }
       .carousel-dots {
         bottom: 14px;
@@ -1748,18 +1878,16 @@
       .brand-title {
         font-size: 0.94rem;
       }
-      .nav-et-btn {
-        height: 32px;
-        padding: 0 0.55rem;
-        font-size: 0.72rem;
-        gap: 0.28rem;
+      .nav-et-img-link {
+        height: 42px;
       }
-      .nav-et-icon {
-        height: 14px;
+      .nav-et-img {
+        height: 42px;
+        max-width: 112px;
       }
       .nav-util-btn {
-        height: 32px;
-        min-width: 32px;
+        height: 42px;
+        min-width: 42px;
         padding: 0 0.5rem;
         font-size: 0.77rem;
       }
@@ -1821,9 +1949,16 @@
       .intro-pillars-row {
         grid-template-columns: 1fr;
       }
-      .news-grid {
-        grid-template-columns: 1fr;
+      .news-carousel-shell {
+        --news-visible: 1;
+        --news-gap: 14px;
       }
+      .news-nav-btn {
+        width: 36px;
+        height: 36px;
+      }
+      .news-nav-btn.prev { left: 6px; }
+      .news-nav-btn.next { right: 6px; }
       .vision-banner-card {
         grid-template-columns: 1fr;
         padding: 1.5rem 1.35rem;
@@ -1855,8 +1990,9 @@
     }
 
     @media (max-width: 430px) {
-      .nav-et-text {
-        display: none;
+      .nav-et-img {
+        height: 26px;
+        max-width: 90px;
       }
       .navbar-pim-logo {
         height: 28px;
@@ -1947,6 +2083,35 @@
         '</svg>';
       img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     };
+
+    window.handleEtBtnError = function (img) {
+      if (!img) return;
+      var rawSrc = img.getAttribute('src') || '';
+      if (!img.dataset.pathRetried) {
+        if (rawSrc.indexOf('./AIBA_UIFIXMA/') === 0) {
+          img.dataset.pathRetried = '1';
+          img.setAttribute('src', '../AIBA_UIFIXMA/' + rawSrc.slice('./AIBA_UIFIXMA/'.length));
+          if (document.readyState !== 'loading') window.syncAibaAssetPrefix();
+          else document.addEventListener('DOMContentLoaded', window.syncAibaAssetPrefix, { once: true });
+          return;
+        }
+        if (rawSrc.indexOf('../AIBA_UIFIXMA/') === 0) {
+          img.dataset.pathRetried = '1';
+          img.setAttribute('src', './AIBA_UIFIXMA/' + rawSrc.slice('../AIBA_UIFIXMA/'.length));
+          return;
+        }
+      }
+      img.onerror = null;
+      var etSvg =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="156" height="42" viewBox="0 0 156 42">' +
+        '<defs><linearGradient id="etg" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0%" stop-color="#b91c2e"/><stop offset="100%" stop-color="#dc2638"/>' +
+        '</linearGradient></defs>' +
+        '<rect x="1" y="2" width="154" height="38" rx="19" fill="url(#etg)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.5"/>' +
+        '<text x="78" y="26" text-anchor="middle" font-family="Kanit,sans-serif" font-size="15" font-weight="700" fill="#ffffff" letter-spacing="0.8">ET | GO TO ET</text>' +
+        '</svg>';
+      img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(etSvg);
+    };
   </script>
 </head>
 <body id="top">
@@ -2004,16 +2169,15 @@
         </li>
       </ul>
 
-      <!-- Right Controls: GO TO ET + A-/A+ + Dark/Light + Hamburger -->
+      <!-- Right Controls: GO TO ET Image Button + A-/A+ + Dark/Light + Hamburger -->
       <div class="navbar-controls">
-        <a href="https://et.pim.ac.th/aiba-home/" target="_blank" rel="noopener" class="nav-et-btn" title="เข้าสู่เว็บไซต์คณะวิศวกรรมศาสตร์และเทคโนโลยี (ET PIM)" aria-label="GO TO ET เว็บไซต์คณะ ET PIM">
+        <a href="https://et.pim.ac.th/aiba-home/" target="_blank" rel="noopener" class="nav-et-img-link" title="เข้าสู่เว็บไซต์คณะวิศวกรรมศาสตร์และเทคโนโลยี (ET PIM)" aria-label="GO TO ET เว็บไซต์คณะ ET PIM">
           <img
-            src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/et.png"
-            alt="โลโก้ ET"
-            class="nav-et-icon"
-            onerror="handleImgError(this, 'ET', '#b91c2e', 'logo')"
+            src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/ปุ่มGo To ET.png"
+            alt="GO TO ET"
+            class="nav-et-img"
+            onerror="handleEtBtnError(this)"
           />
-          <span class="nav-et-text">GO TO ET</span>
         </a>
         <span class="nav-divider-v" aria-hidden="true"></span>
         <button type="button" class="nav-util-btn" id="fontDecBtn" title="ลดขนาดตัวอักษร" aria-label="ลดขนาดตัวอักษร">A-</button>
@@ -2056,9 +2220,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <span>ติดต่อเรา</span>
         </a>
-        <a href="https://et.pim.ac.th/aiba-home/" target="_blank" rel="noopener" class="mobile-drawer-link mobile-drawer-et">
-          <img src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/et.png" alt="โลโก้ ET" class="nav-et-icon" onerror="handleImgError(this, 'ET', '#b91c2e', 'logo')" />
-          <span>GO TO ET</span>
+        <a href="https://et.pim.ac.th/aiba-home/" target="_blank" rel="noopener" class="mobile-drawer-link mobile-drawer-et-img" aria-label="GO TO ET เว็บไซต์คณะ ET PIM">
+          <img src="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/ปุ่มGo To ET.png" alt="GO TO ET" class="mobile-et-img" onerror="handleEtBtnError(this)" />
         </a>
       </div>
     </div>
@@ -2230,14 +2393,17 @@
           </div>
         </div>
 
-        <!-- Intro Video -->
+        <!-- Intro Video (Autoplay + Muted + Playsinline + Controls) -->
         <div class="intro-video-wrap">
           <div class="video-frame-card">
             <video
               id="introVideo"
-              controls
+              autoplay
+              muted
+              loop
               playsinline
-              preload="metadata"
+              controls
+              preload="auto"
               poster="./AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/banner_et.jpg"
               aria-label="วิดีโอแนะนำศูนย์ปัญญาประดิษฐ์ AiBA AI Center PIM"
             >
@@ -2250,14 +2416,19 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
               วิดีโอแนะนำศูนย์ปัญญาประดิษฐ์ AiBA | AI Center PIM
             </span>
-            <span>HD · Responsive</span>
+            <button type="button" class="video-mute-btn" id="videoMuteToggle" aria-label="เปิดหรือปิดเสียงวิดีโอ">
+              <span id="videoMuteIcon" style="display:inline-flex;align-items:center;" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>
+              </span>
+              <span id="videoMuteText">เปิดเสียงวิดีโอ</span>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         SECTION B: #AiBA NEWS (3-COLUMN GRID, 6 CARDS)
+         SECTION B: #AiBA NEWS (HORIZONTAL 3-COL INFINITE LOOP CAROUSEL, 1-CARD STEP)
          ==================================================================== -->
     <section id="aiba-news" aria-labelledby="aibaNewsHeading">
       <div class="news-section-header">
@@ -2266,165 +2437,38 @@
             <span>#AiBA NEWS</span>
             <span class="news-hashtag-badge">ความรู้ &amp; อัปเดต AI</span>
           </h2>
-          <p class="section-desc">รวมบทความ เทคนิคการใช้งานเครื่องมือ AI และสาระน่ารู้จากศูนย์ AiBA ที่นำไปประยุกต์ใช้ได้จริง</p>
         </div>
-        <a href="courses.html" class="btn-secondary-pill">
-          <span>หลักสูตรอบรมทั้งหมด</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
+
+        <div class="news-header-controls">
+          <button type="button" class="news-autoplay-btn is-playing" id="newsAutoplayBtn" aria-pressed="true" title="เปิดหรือหยุดการเลื่อนอัตโนมัติ">
+            <span id="newsAutoplayIcon" style="display:inline-flex;align-items:center;" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="4" height="16" x="6" y="4"/><rect width="4" height="16" x="14" y="4"/></svg>
+            </span>
+            <span id="newsAutoplayLabel">เลื่อนอัตโนมัติ</span>
+          </button>
+          <a href="courses.html" class="btn-secondary-pill" style="padding: 0.36rem 0.95rem; font-size: 0.82rem;">
+            <span>หลักสูตรอบรมทั้งหมด</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
       </div>
 
-      <div class="news-grid">
-        <!-- News 1: Prompt Engineering -->
-        <article class="news-card">
-          <div class="news-thumb">
-            <img
-              src="./AIBA_UIFIXMA/AiBaPicture/AiBA NEWS/Prompt Engineering.png"
-              alt="Prompt Engineering ศิลปะการเขียนคำสั่ง AI"
-              loading="lazy"
-              onerror="handleImgError(this, 'Prompt Engineering', '#3b3fa0')"
-            />
-            <span class="news-tag">Prompt Engineering</span>
-          </div>
-          <div class="news-body">
-            <div class="news-meta">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
-              <span>AiBA Knowledge · บทความแนะนำ</span>
-            </div>
-            <h3 class="news-title">Prompt Engineering: เทคนิคการเขียนคำสั่ง AI ให้แม่นยำและตรงใจ</h3>
-            <p class="news-excerpt">เรียนรู้หลักการวางโครงสร้างคำสั่ง การกำหนดบทบาท บริบท และรูปแบบผลลัพธ์ เพื่อดึงศักยภาพของ AI ออกมาใช้งานได้อย่างเต็มประสิทธิภาพ</p>
-            <button type="button" class="news-read-btn" data-news-idx="0">
-              <span>อ่านรายละเอียด</span>
-              <span>→</span>
-            </button>
-          </div>
-        </article>
+      <div class="news-carousel-shell" id="newsCarouselShell" aria-roledescription="carousel" aria-label="ข่าวสารและบทความ #AiBA NEWS">
+        <button type="button" class="news-nav-btn prev" id="newsPrevBtn" aria-label="ข่าวก่อนหน้า">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
 
-        <!-- News 2: ใช้ChatGPT -->
-        <article class="news-card">
-          <div class="news-thumb">
-            <img
-              src="./AIBA_UIFIXMA/AiBaPicture/AiBA NEWS/ใช้ChatGPT.png"
-              alt="เทคนิคการใช้ ChatGPT ช่วยทำงานและเรียนรู้"
-              loading="lazy"
-              onerror="handleImgError(this, 'ใช้ ChatGPT อย่างมืออาชีพ', '#0d9488')"
-            />
-            <span class="news-tag">ChatGPT</span>
+        <div class="news-carousel-viewport" id="newsViewport">
+          <div class="news-carousel-track" id="newsTrack">
+            <!-- Populated dynamically with infinite-loop clones by JS -->
           </div>
-          <div class="news-body">
-            <div class="news-meta">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
-              <span>AiBA Knowledge · Productivity</span>
-            </div>
-            <h3 class="news-title">ใช้ ChatGPT ช่วยวางแผนงาน สรุปข้อมูล และเพิ่มสปีดการทำงานยุคใหม่</h3>
-            <p class="news-excerpt">แนวทางการประยุกต์ใช้ ChatGPT เป็นผู้ช่วยส่วนตัวในการร่างเอกสาร วิเคราะห์ข้อมูล ระดมไอเดีย และเตรียมเนื้อหาอย่างเป็นระบบ</p>
-            <button type="button" class="news-read-btn" data-news-idx="1">
-              <span>อ่านรายละเอียด</span>
-              <span>→</span>
-            </button>
-          </div>
-        </article>
+        </div>
 
-        <!-- News 3: การทำเสียงพากย์ด้วย Google AI Studio -->
-        <article class="news-card">
-          <div class="news-thumb">
-            <img
-              src="./AIBA_UIFIXMA/AiBaPicture/AiBA NEWS/การทำเสียงพากย์ด้วย Google AI Studio.png"
-              alt="การทำเสียงพากย์และสร้างแอปด้วย Google AI Studio"
-              loading="lazy"
-              onerror="handleImgError(this, 'Google AI Studio', '#2563eb')"
-            />
-            <span class="news-tag">Google AI Studio</span>
-          </div>
-          <div class="news-body">
-            <div class="news-meta">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
-              <span>AiBA Knowledge · Audio &amp; App</span>
-            </div>
-            <h3 class="news-title">การทำเสียงพากย์และต่อยอดงานสร้างสรรค์ด้วย Google AI Studio</h3>
-            <p class="news-excerpt">เจาะลึกการใช้ Google AI Studio สร้างเสียงบรรยายที่เป็นธรรมชาติ พร้อมทดลองเชื่อมต่อโมเดล Gemini สำหรับสื่อการสอนและแอปพลิเคชัน</p>
-            <button type="button" class="news-read-btn" data-news-idx="2">
-              <span>อ่านรายละเอียด</span>
-              <span>→</span>
-            </button>
-          </div>
-        </article>
+        <button type="button" class="news-nav-btn next" id="newsNextBtn" aria-label="ข่าวถัดไป">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
 
-        <!-- News 4: การทำสื่อ3D -->
-        <article class="news-card">
-          <div class="news-thumb">
-            <img
-              src="./AIBA_UIFIXMA/AiBaPicture/AiBA NEWS/การทำสื่อ3D.png"
-              alt="การทำสื่อ 3D ด้วย Canva AI"
-              loading="lazy"
-              onerror="handleImgError(this, 'การทำสื่อ 3D ด้วย AI', '#7c3aed')"
-            />
-            <span class="news-tag">3D &amp; Design AI</span>
-          </div>
-          <div class="news-body">
-            <div class="news-meta">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
-              <span>AiBA Knowledge · Creative Media</span>
-            </div>
-            <h3 class="news-title">การทำสื่อ 3D ด้วย Canva AI ยกระดับงานออกแบบให้ดูโดดเด่นมีมิติ</h3>
-            <p class="news-excerpt">ขั้นตอนสร้างองค์ประกอบภาพสามมิติ ปรับแสงและพื้นผิวด้วยเครื่องมือ AI ใน Canva เพื่อใช้กับงานประชาสัมพันธ์และสื่อการสอนออนไลน์</p>
-            <button type="button" class="news-read-btn" data-news-idx="3">
-              <span>อ่านรายละเอียด</span>
-              <span>→</span>
-            </button>
-          </div>
-        </article>
-
-        <!-- News 5: การสร้างสื่อนำเสนอ -->
-        <article class="news-card">
-          <div class="news-thumb">
-            <img
-              src="./AIBA_UIFIXMA/AiBaPicture/AiBA NEWS/การสร้างสื่อนำเสนอ.png"
-              alt="การสร้างสื่อนำเสนอด้วย Google Gemini"
-              loading="lazy"
-              onerror="handleImgError(this, 'การสร้างสื่อนำเสนอ AI', '#ea580c')"
-            />
-            <span class="news-tag">Presentation AI</span>
-          </div>
-          <div class="news-body">
-            <div class="news-meta">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
-              <span>AiBA Knowledge · Google Gemini</span>
-            </div>
-            <h3 class="news-title">การสร้างสื่อนำเสนออย่างรวดเร็วและมืออาชีพด้วย Google Gemini</h3>
-            <p class="news-excerpt">เปลี่ยนโครงร่างเนื้อหาให้กลายเป็นสไลด์นำเสนอที่จัดวางสวยงาม กระชับ น่าสนใจ และพร้อมปรับแต่งร่วมกับทีมแบบเรียลไทม์</p>
-            <button type="button" class="news-read-btn" data-news-idx="4">
-              <span>อ่านรายละเอียด</span>
-              <span>→</span>
-            </button>
-          </div>
-        </article>
-
-        <!-- News 6: ภาพรวมของ Generative -->
-        <article class="news-card">
-          <div class="news-thumb">
-            <img
-              src="./AIBA_UIFIXMA/AiBaPicture/AiBA NEWS/ภาพรวมของ Generative.png"
-              data-alt-src="./AIBA_UIFIXMA/AiBaPicture/AiBA NEWS/ภาพรวมของGenerative.png"
-              alt="ภาพรวมของ Generative AI และเทคโนโลยีปัจจุบัน"
-              loading="lazy"
-              onerror="handleImgError(this, 'ภาพรวม Generative AI', '#0284c7')"
-            />
-            <span class="news-tag">Generative AI</span>
-          </div>
-          <div class="news-body">
-            <div class="news-meta">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
-              <span>AiBA Knowledge · AI Trends</span>
-            </div>
-            <h3 class="news-title">ภาพรวมของ Generative AI และบทบาทเทคโนโลยีปัญญาประดิษฐ์ในปัจจุบัน</h3>
-            <p class="news-excerpt">ปูพื้นฐานความเข้าใจเกี่ยวกับ Generative AI ตั้งแต่การสร้างข้อความ ภาพ เสียง วิดีโอ ไปจนถึงการประยุกต์ใช้ในอุตสาหกรรมและการศึกษา</p>
-            <button type="button" class="news-read-btn" data-news-idx="5">
-              <span>อ่านรายละเอียด</span>
-              <span>→</span>
-            </button>
-          </div>
-        </article>
+        <div class="news-carousel-footer" id="newsDots" role="tablist" aria-label="เลือกข่าว #AiBA NEWS"></div>
       </div>
     </section>
 
@@ -2683,7 +2727,10 @@
           <span class="footer-sep" aria-hidden="true">|</span>
           <a href="contact.html" class="footer-verify-link">ติดต่อเรา</a>
           <span class="footer-sep" aria-hidden="true">|</span>
-          <a href="https://et.pim.ac.th/aiba-home/" target="_blank" rel="noopener" class="footer-verify-link">GO TO ET ↗</a>
+          <a href="https://et.pim.ac.th/aiba-home/" target="_blank" rel="noopener" class="footer-verify-link">
+            <span>GO TO ET</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+          </a>
         </div>
         <p class="footer-copyright">© 2569 ศูนย์ AiBA — สถาบันการจัดการปัญญาภิวัฒน์ (PIM) | ALL RIGHTS RESERVED</p>
       </div>
@@ -2695,7 +2742,9 @@
        ======================================================================== -->
   <div class="modal-backdrop" id="newsModal" role="dialog" aria-modal="true" aria-labelledby="newsModalTitle">
     <div class="modal-dialog">
-      <button type="button" class="modal-close-btn" id="closeNewsModal" aria-label="ปิดหน้าต่างข่าว">✕</button>
+      <button type="button" class="modal-close-btn" id="closeNewsModal" aria-label="ปิดหน้าต่างข่าว">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
       <div class="modal-media">
         <img id="newsModalImg" src="" alt="" />
       </div>
@@ -2731,17 +2780,27 @@
   <div class="theme-popover" id="themePopover" role="dialog" aria-label="ตั้งค่าธีมสีและโหมดหน้าจอ">
     <div class="theme-popover-title">
       <span>ปรับแต่งธีมสีหน้าเว็บ</span>
-      <button type="button" id="closeThemePopover" aria-label="ปิดหน้าต่างธีมสี" style="font-size:0.9rem;color:var(--text-muted);">✕</button>
+      <button type="button" id="closeThemePopover" aria-label="ปิดหน้าต่างธีมสี" style="display:inline-flex;align-items:center;justify-content:center;color:var(--text-muted);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
     </div>
     <div class="theme-swatch-grid">
-      <button type="button" class="theme-swatch active" data-color-choice="indigo" style="background:linear-gradient(135deg,#5230BB,#3b3fa0);" title="ม่วง-คราม (ค่าเริ่มต้น)" aria-label="ธีมสีม่วงคราม">✓</button>
+      <button type="button" class="theme-swatch active" data-color-choice="indigo" style="background:linear-gradient(135deg,#5230BB,#3b3fa0);" title="ม่วง-คราม (ค่าเริ่มต้น)" aria-label="ธีมสีม่วงคราม">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+      </button>
       <button type="button" class="theme-swatch" data-color-choice="ocean" style="background:linear-gradient(135deg,#1e40af,#2563eb);" title="น้ำเงินเทคโนโลยี" aria-label="ธีมสีน้ำเงินเทคโนโลยี"></button>
       <button type="button" class="theme-swatch" data-color-choice="emerald" style="background:linear-gradient(135deg,#065f46,#047857);" title="เขียว PIM" aria-label="ธีมสีเขียว PIM"></button>
       <button type="button" class="theme-swatch" data-color-choice="violet" style="background:linear-gradient(135deg,#6d28d9,#ff6b6b);" title="AiBA ไวโอเล็ต" aria-label="ธีมสี AiBA ไวโอเล็ต"></button>
     </div>
     <div class="theme-mode-row">
-      <button type="button" class="theme-mode-btn active" data-mode-choice="light">☀ สว่าง</button>
-      <button type="button" class="theme-mode-btn" data-mode-choice="dark">🌙 มืด</button>
+      <button type="button" class="theme-mode-btn active" data-mode-choice="light">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <span>สว่าง</span>
+      </button>
+      <button type="button" class="theme-mode-btn" data-mode-choice="dark">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <span>มืด</span>
+      </button>
     </div>
   </div>
 
@@ -2781,6 +2840,17 @@
         });
       }
 
+      const CHECK_ICON_SVG =
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+      const VOLUME_X_SVG =
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>';
+      const VOLUME_ON_SVG =
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+      const PAUSE_ICON_SVG =
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="4" height="16" x="6" y="4"/><rect width="4" height="16" x="14" y="4"/></svg>';
+      const PLAY_ICON_SVG =
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+
       function applyColor(colorName) {
         const allowed = ['indigo', 'ocean', 'emerald', 'violet'];
         const next = allowed.includes(colorName) ? colorName : 'indigo';
@@ -2790,7 +2860,7 @@
         swatchBtns.forEach((btn) => {
           const isMatch = btn.getAttribute('data-color-choice') === next;
           btn.classList.toggle('active', isMatch);
-          btn.textContent = isMatch ? '✓' : '';
+          btn.innerHTML = isMatch ? CHECK_ICON_SVG : '';
         });
       }
 
@@ -2919,9 +2989,43 @@
       }, { passive: true });
       startAutoPlay();
 
-      /* E. VIDEO DUAL-PATH FALLBACK */
+      /* E. VIDEO AUTOPLAY + MUTE TOGGLE + DUAL-PATH FALLBACK */
       const introVideo = document.getElementById('introVideo');
+      const videoMuteToggle = document.getElementById('videoMuteToggle');
+      const videoMuteIcon = document.getElementById('videoMuteIcon');
+      const videoMuteText = document.getElementById('videoMuteText');
+
       if (introVideo) {
+        introVideo.muted = true;
+        const tryAutoplay = () => {
+          const playPromise = introVideo.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {});
+          }
+        };
+
+        const syncMuteUI = () => {
+          if (!videoMuteToggle) return;
+          const isMuted = introVideo.muted || introVideo.volume === 0;
+          videoMuteIcon.innerHTML = isMuted ? VOLUME_X_SVG : VOLUME_ON_SVG;
+          videoMuteText.textContent = isMuted ? 'เปิดเสียงวิดีโอ' : 'ปิดเสียงวิดีโอ';
+          videoMuteToggle.setAttribute('aria-pressed', String(!isMuted));
+        };
+
+        if (videoMuteToggle) {
+          videoMuteToggle.addEventListener('click', () => {
+            introVideo.muted = !introVideo.muted;
+            if (!introVideo.muted && introVideo.volume === 0) introVideo.volume = 0.8;
+            if (introVideo.paused) tryAutoplay();
+            syncMuteUI();
+          });
+        }
+
+        introVideo.addEventListener('volumechange', syncMuteUI);
+        introVideo.addEventListener('loadedmetadata', tryAutoplay, { once: true });
+        syncMuteUI();
+        tryAutoplay();
+
         const sourceEl = introVideo.querySelector('source');
         if (sourceEl) {
           sourceEl.addEventListener('error', () => {
@@ -2932,51 +3036,22 @@
                 sourceEl.setAttribute('src', '../AIBA_UIFIXMA/' + s.slice('./AIBA_UIFIXMA/'.length));
                 introVideo.setAttribute('poster', '../AIBA_UIFIXMA/AiBaPicture/หน้าหลัก/banner_et.jpg');
                 introVideo.load();
+                tryAutoplay();
               }
             }
           });
         }
       }
 
-      /* F. #AiBA NEWS DETAIL MODAL */
+      /* F. #AiBA NEWS HORIZONTAL 3-COL INFINITE-LOOP CAROUSEL (1-CARD STEP) + MODAL */
       const newsArticles = [
         {
-          tag: '#AiBA NEWS · Prompt Engineering',
-          title: 'Prompt Engineering: เทคนิคการเขียนคำสั่ง AI ให้แม่นยำและตรงใจ',
-          img: './AIBA_UIFIXMA/AiBaPicture/AiBA NEWS/Prompt Engineering.png',
-          body: 'การเขียนคำสั่ง (Prompt) ที่ชัดเจนคือกุญแจสำคัญในการทำงานร่วมกับ Generative AI ไม่ว่าจะเป็นการเขียนบทความ วิเคราะห์ปัญหา หรือสร้างสื่อสร้างสรรค์ ศูนย์ AiBA แนะนำโครงสร้าง 4 องค์ประกอบหลัก ได้แก่ บทบาท (Role), บริบท (Context), งานที่ต้องการ (Task) และรูปแบบผลลัพธ์ (Format)',
-          points: [
-            'ระบุบทบาทและกลุ่มเป้าหมายของผลลัพธ์ให้ชัดเจน',
-            'ให้ตัวอย่างหรือข้อจำกัด เช่น ความยาว น้ำเสียง และภาษา',
-            'ฝึกทดลองและปรับปรุงคำสั่งจริงได้ในเครื่องมือ AiBA Prompt Lab'
-          ]
-        },
-        {
-          tag: '#AiBA NEWS · ChatGPT Productivity',
-          title: 'ใช้ ChatGPT ช่วยวางแผนงาน สรุปข้อมูล และเพิ่มสปีดการทำงานยุคใหม่',
-          img: './AIBA_UIFIXMA/AiBaPicture/AiBA NEWS/ใช้ChatGPT.png',
-          body: 'ChatGPT ช่วยลดเวลาทำงานซ้ำซ้อนและเปิดมุมมองใหม่ ๆ ในการคิดงาน ทั้งการสรุปรายงานยาว ๆ การช่วยร่างอีเมลทางการ การจัดทำเช็กลิสต์โครงการ ไปจนถึงการตั้งคำถามทบทวนความรู้เพื่อพัฒนาตนเองอย่างต่อเนื่อง',
-          points: [
-            'ใช้สรุปประเด็นสำคัญจากเอกสารและจัดหมวดหมู่เป็นตาราง',
-            'ช่วยร่างข้อความสื่อสารหลายระดับภาษาให้เหมาะกับผู้รับ',
-            'ตรวจสอบความถูกต้องและหลีกเลี่ยงการป้อนข้อมูลลับส่วนบุคคลเสมอ'
-          ]
-        },
-        {
-          tag: '#AiBA NEWS · Google AI Studio',
-          title: 'การทำเสียงพากย์และต่อยอดงานสร้างสรรค์ด้วย Google AI Studio',
-          img: './AIBA_UIFIXMA/AiBaPicture/AiBA NEWS/การทำเสียงพากย์ด้วย Google AI Studio.png',
-          body: 'Google AI Studio เปิดโอกาสให้ผู้สอน นักศึกษา และครีเอเตอร์สามารถทดลองใช้งานโมเดล Gemini ขั้นสูง รวมถึงการสร้างเสียงพากย์และออกแบบต้นแบบ AI Application ได้อย่างรวดเร็วผ่านหน้าเว็บโดยไม่ซับซ้อน',
-          points: [
-            'ปรับโทนเสียง จังหวะ และอารมณ์ของเสียงบรรยายให้เหมาะกับวิดีโอ',
-            'ทดสอบ System Instructions เพื่อคุมสไตล์การตอบของ AI',
-            'ต่อยอดสร้างสื่อการเรียนรู้และต้นแบบเว็บแอปพลิเคชันได้ทันที'
-          ]
-        },
-        {
-          tag: '#AiBA NEWS · 3D Media with Canva AI',
-          title: 'การทำสื่อ 3D ด้วย Canva AI ยกระดับงานออกแบบให้ดูโดดเด่นมีมิติ',
+          date: 'ธันวาคม 15, 2025',
+          tag: '#AiBA NEWS · 3D & Design AI',
+          title: 'การทำสื่อ 3D ด้วย Canva AI',
+          excerpt: 'การเปลี่ยนไอเดียธรรมดาให้ “มีชีวิต” ในไม่กี่คลิก! เพียงพิมพ์คำสั่งหรือใส่ภาพ — Canva AI จะสร้างวัตถุ 3D เคลื่อนไหวได้ สีสันโดดเด่น เหมือนงานโปรระดับสตูดิโอ...',
           img: './AIBA_UIFIXMA/AiBaPicture/AiBA NEWS/การทำสื่อ3D.png',
+          accent: '#7c3aed',
           body: 'การผสานความสามารถของ AI เข้ากับ Canva ช่วยให้ผู้ที่ไม่มีพื้นฐานกราฟิก 3 มิติสามารถสร้างภาพประกอบ ไอคอน และองค์ประกอบ 3D ที่สวยงาม ปรับโทนแสงและสีให้เข้ากับแบรนด์ พร้อมส่งออกใช้งานบนโซเชียลมีเดียและสไลด์นำเสนอได้ทันที',
           points: [
             'เลือกสไตล์ 3D ที่เข้ากับเนื้อหาและปรับแต่งวัสดุ/แสงอย่างลงตัว',
@@ -2985,9 +3060,55 @@
           ]
         },
         {
-          tag: '#AiBA NEWS · Presentation with Gemini',
-          title: 'การสร้างสื่อนำเสนออย่างรวดเร็วและมืออาชีพด้วย Google Gemini',
+          date: 'ธันวาคม 22, 2025',
+          tag: '#AiBA NEWS · Google AI Studio',
+          title: 'การทำเสียงพากย์ด้วย Google AI Studio',
+          excerpt: 'การให้ AI “พูดแทนเรา” ได้อย่างเป็นธรรมชาติสุดๆ — ทั้งน้ำเสียง อารมณ์ และสำเนียงเหมือนคนจริง...',
+          img: './AIBA_UIFIXMA/AiBaPicture/AiBA NEWS/การทำเสียงพากย์ด้วย Google AI Studio.png',
+          accent: '#2563eb',
+          body: 'Google AI Studio เปิดโอกาสให้ผู้สอน นักศึกษา และครีเอเตอร์สามารถทดลองใช้งานโมเดล Gemini ขั้นสูง รวมถึงการสร้างเสียงพากย์ที่เป็นธรรมชาติและออกแบบต้นแบบ AI Application ได้อย่างรวดเร็วผ่านหน้าเว็บโดยไม่ซับซ้อน',
+          points: [
+            'ปรับโทนเสียง จังหวะ และอารมณ์ของเสียงบรรยายให้เหมาะกับวิดีโอ',
+            'ทดสอบ System Instructions เพื่อคุมสไตล์การตอบของ AI',
+            'ต่อยอดสร้างสื่อการเรียนรู้และต้นแบบเว็บแอปพลิเคชันได้ทันที'
+          ]
+        },
+        {
+          date: 'ธันวาคม 26, 2025',
+          tag: '#AiBA NEWS · Prompt Engineering',
+          title: 'Prompt Engineering',
+          excerpt: 'การ “สั่งให้ AI คิดเหมือนมนุษย์” ด้วยคำพูดไม่กี่บรรทัด เพื่อให้ได้คำตอบที่แม่นยำ ชัดเจน และนำไปใช้งานต่อได้ทันที...',
+          img: './AIBA_UIFIXMA/AiBaPicture/AiBA NEWS/Prompt Engineering.png',
+          accent: '#3b3fa0',
+          body: 'การเขียนคำสั่ง (Prompt) ที่ชัดเจนคือกุญแจสำคัญในการทำงานร่วมกับ Generative AI ไม่ว่าจะเป็นการเขียนบทความ วิเคราะห์ปัญหา หรือสร้างสื่อสร้างสรรค์ ศูนย์ AiBA แนะนำโครงสร้าง 4 องค์ประกอบหลัก ได้แก่ บทบาท (Role), บริบท (Context), งานที่ต้องการ (Task) และรูปแบบผลลัพธ์ (Format)',
+          points: [
+            'ระบุบทบาทและกลุ่มเป้าหมายของผลลัพธ์ให้ชัดเจน',
+            'ให้ตัวอย่างหรือข้อจำกัด เช่น ความยาว น้ำเสียง และภาษา',
+            'ฝึกทดลองและปรับปรุงคำสั่งจริงได้ในเครื่องมือ AiBA Prompt Lab'
+          ]
+        },
+        {
+          date: 'มกราคม 8, 2026',
+          tag: '#AiBA NEWS · Generative AI Overview',
+          title: 'ภาพรวมของ Generative AI และเทคโนโลยีปัจจุบัน',
+          excerpt: 'Generative AI คือเทคโนโลยีที่ไม่แค่ “คิดตามคำสั่ง” แต่ “สร้างสรรค์สิ่งใหม่” ได้เอง — ตั้งแต่ข้อความ ภาพ เสียง วิดีโอ ไปจนถึงโค้ด...',
+          img: './AIBA_UIFIXMA/AiBaPicture/AiBA NEWS/ภาพรวมของ Generative.png',
+          altImg: './AIBA_UIFIXMA/AiBaPicture/AiBA NEWS/ภาพรวมของGenerative.png',
+          accent: '#0284c7',
+          body: 'Generative AI กำลังเปลี่ยนแปลงวิธีคิด การเรียนรู้ และการทำงานในทุกอุตสาหกรรม ตั้งแต่ด้านการศึกษา การสร้างสื่อดิจิทัล การพัฒนาซอฟต์แวร์ การแพทย์ ไปจนถึงระบบอัตโนมัติในภาคธุรกิจ การเข้าใจภาพรวมและข้อจำกัดของ AI คือก้าวแรกที่สำคัญสำหรับทุกคน',
+          points: [
+            'รู้จักกลุ่มเครื่องมือหลัก: ข้อความ (LLM), ภาพ, เสียง, วิดีโอ และโค้ด',
+            'เข้าใจแนวทางการเลือกใช้เครื่องมือให้เหมาะกับลักษณะงาน',
+            'ปลูกฝังการใช้ AI อย่างมีจริยธรรม ตรวจสอบแหล่งข้อมูล และรู้เท่าทันภัยออนไลน์'
+          ]
+        },
+        {
+          date: 'มกราคม 15, 2026',
+          tag: '#AiBA NEWS · Presentation AI',
+          title: 'การสร้างสื่อนำเสนอด้วย Google Gemini',
+          excerpt: 'เปลี่ยนโครงร่างเนื้อหาให้กลายเป็นสไลด์นำเสนอที่จัดวางสวยงาม กระชับ น่าสนใจ และพร้อมปรับแต่งร่วมกับทีมแบบเรียลไทม์...',
           img: './AIBA_UIFIXMA/AiBaPicture/AiBA NEWS/การสร้างสื่อนำเสนอ.png',
+          accent: '#ea580c',
           body: 'Google Gemini ช่วยเปลี่ยนไอเดียหรือบันทึกการประชุมให้กลายเป็นโครงสร้างสไลด์นำเสนอที่เป็นลำดับขั้น พร้อมเสนอไอเดียภาพประกอบและสรุปประเด็นสำคัญให้กระชับอ่านง่าย ลดเวลาเตรียมสไลด์ได้มากกว่าครึ่ง',
           points: [
             'วางโครงเรื่อง (Storyline) ให้ตรงประเด็นและน่าติดตาม',
@@ -2996,18 +3117,297 @@
           ]
         },
         {
-          tag: '#AiBA NEWS · Generative AI Overview',
-          title: 'ภาพรวมของ Generative AI และบทบาทเทคโนโลยีปัญญาประดิษฐ์ในปัจจุบัน',
-          img: './AIBA_UIFIXMA/AiBaPicture/AiBA NEWS/ภาพรวมของ Generative.png',
-          body: 'Generative AI กำลังเปลี่ยนแปลงวิธีคิด การเรียนรู้ และการทำงานในทุกอุตสาหกรรม ตั้งแต่ด้านการศึกษา การสร้างสื่อดิจิทัล การพัฒนาซอฟต์แวร์ การแพทย์ ไปจนถึงระบบอัตโนมัติในภาคธุรกิจ การเข้าใจภาพรวมและข้อจำกัดของ AI คือก้าวแรกที่สำคัญสำหรับทุกคน',
+          date: 'มกราคม 24, 2026',
+          tag: '#AiBA NEWS · ChatGPT Productivity',
+          title: 'การใช้ ChatGPT เพื่อการทำงานยุคใหม่',
+          excerpt: 'แนวทางการประยุกต์ใช้ ChatGPT เป็นผู้ช่วยส่วนตัวในการวางแผนงาน สรุปข้อมูล ร่างเอกสาร และเพิ่มสปีดการทำงานอย่างเป็นระบบ...',
+          img: './AIBA_UIFIXMA/AiBaPicture/AiBA NEWS/ใช้ChatGPT.png',
+          accent: '#0d9488',
+          body: 'ChatGPT ช่วยลดเวลาทำงานซ้ำซ้อนและเปิดมุมมองใหม่ ๆ ในการคิดงาน ทั้งการสรุปรายงานยาว ๆ การช่วยร่างอีเมลทางการ การจัดทำเช็กลิสต์โครงการ ไปจนถึงการตั้งคำถามทบทวนความรู้เพื่อพัฒนาตนเองอย่างต่อเนื่อง',
           points: [
-            'รู้จักกลุ่มเครื่องมือหลัก: ข้อความ (LLM), ภาพ, เสียง, วิดีโอ และโค้ด',
-            'เข้าใจแนวทางการเลือกใช้เครื่องมือให้เหมาะกับลักษณะงาน',
-            'ปลูกฝังการใช้ AI อย่างมีจริยธรรม ตรวจสอบแหล่งข้อมูล และรู้เท่าทันภัยออนไลน์'
+            'ใช้สรุปประเด็นสำคัญจากเอกสารและจัดหมวดหมู่เป็นตาราง',
+            'ช่วยร่างข้อความสื่อสารหลายระดับภาษาให้เหมาะกับผู้รับ',
+            'ตรวจสอบความถูกต้องและหลีกเลี่ยงการป้อนข้อมูลลับส่วนบุคคลเสมอ'
           ]
         }
       ];
 
+      const newsShell = document.getElementById('newsCarouselShell');
+      const newsViewport = document.getElementById('newsViewport');
+      const newsTrack = document.getElementById('newsTrack');
+      const newsPrevBtn = document.getElementById('newsPrevBtn');
+      const newsNextBtn = document.getElementById('newsNextBtn');
+      const newsDotsEl = document.getElementById('newsDots');
+      const newsAutoplayBtn = document.getElementById('newsAutoplayBtn');
+      const newsAutoplayIcon = document.getElementById('newsAutoplayIcon');
+      const newsAutoplayLabel = document.getElementById('newsAutoplayLabel');
+
+      const NEWS_COUNT = newsArticles.length;
+      const CLONE_COUNT = 4; // Supports up to 4 visible cards seamlessly on both ends
+      let newsTrackIdx = CLONE_COUNT;
+      let isNewsTransitioning = false;
+      let newsTransitionGuard = null;
+      let newsAutoplayEnabled = true;
+      let newsAutoTimer = null;
+      let isNewsHovering = false;
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, function (ch) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+        });
+      }
+
+      function createNewsCardHTML(item, realIdx, isClone) {
+        const imgSrc = window.__aibaUseParentPath
+          ? '../AIBA_UIFIXMA/' + item.img.slice('./AIBA_UIFIXMA/'.length)
+          : item.img;
+        const altSrcAttr = item.altImg ? ' data-alt-src="' + escapeHtml(item.altImg) + '"' : '';
+        return (
+          '<article class="news-card" data-news-idx="' + realIdx + '"' + (isClone ? ' aria-hidden="true"' : ' tabindex="0"') + '>' +
+            '<div class="news-card-date">' + escapeHtml(item.date) + '</div>' +
+            '<div class="news-thumb">' +
+              '<img src="' + escapeHtml(imgSrc) + '"' + altSrcAttr +
+                ' alt="' + escapeHtml(item.title) + '" loading="lazy"' +
+                ' onerror="handleImgError(this, \'' + escapeHtml(item.title).replace(/'/g, '') + '\', \'' + escapeHtml(item.accent) + '\')" />' +
+            '</div>' +
+            '<div class="news-body">' +
+              '<h3 class="news-title">' + escapeHtml(item.title) + '</h3>' +
+              '<p class="news-excerpt">' + escapeHtml(item.excerpt) + '</p>' +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      function buildNewsCarousel() {
+        if (!newsTrack) return;
+        const htmlParts = [];
+        // Prepend last CLONE_COUNT items
+        for (let i = NEWS_COUNT - CLONE_COUNT; i < NEWS_COUNT; i++) {
+          htmlParts.push(createNewsCardHTML(newsArticles[i], i, true));
+        }
+        // Real items
+        for (let i = 0; i < NEWS_COUNT; i++) {
+          htmlParts.push(createNewsCardHTML(newsArticles[i], i, false));
+        }
+        // Append first CLONE_COUNT items
+        for (let i = 0; i < CLONE_COUNT; i++) {
+          htmlParts.push(createNewsCardHTML(newsArticles[i], i, true));
+        }
+        newsTrack.innerHTML = htmlParts.join('');
+
+        // Build indicator dots
+        newsDotsEl.innerHTML = newsArticles
+          .map((item, idx) =>
+            '<button type="button" class="news-dot-btn' + (idx === 0 ? ' active' : '') +
+            '" data-news-dot="' + idx + '" role="tab" aria-selected="' + (idx === 0 ? 'true' : 'false') +
+            '" aria-label="ข่าวที่ ' + (idx + 1) + ': ' + escapeHtml(item.title) + '"></button>'
+          )
+          .join('');
+      }
+
+      function getNewsStepPx() {
+        const firstCard = newsTrack.children[0];
+        if (!firstCard) return 0;
+        const styles = window.getComputedStyle(newsTrack);
+        const gap = parseFloat(styles.columnGap || styles.gap) || 20;
+        return firstCard.getBoundingClientRect().width + gap;
+      }
+
+      function getNormalizedRealIndex() {
+        return ((newsTrackIdx - CLONE_COUNT) % NEWS_COUNT + NEWS_COUNT) % NEWS_COUNT;
+      }
+
+      function updateNewsVisualState() {
+        const realIdx = getNormalizedRealIndex();
+        newsDotsEl.querySelectorAll('.news-dot-btn').forEach((dot, i) => {
+          const active = i === realIdx;
+          dot.classList.toggle('active', active);
+          dot.setAttribute('aria-selected', String(active));
+        });
+      }
+
+      function setNewsTranslate(px, animate) {
+        newsTrack.style.transition = animate ? 'transform 0.48s cubic-bezier(0.25, 0.8, 0.25, 1)' : 'none';
+        newsTrack.style.transform = 'translate3d(' + (-px) + 'px, 0, 0)';
+      }
+
+      function snapNewsIfCloned() {
+        isNewsTransitioning = false;
+        clearTimeout(newsTransitionGuard);
+        let jumped = false;
+        if (newsTrackIdx >= CLONE_COUNT + NEWS_COUNT) {
+          newsTrackIdx -= NEWS_COUNT;
+          jumped = true;
+        } else if (newsTrackIdx < CLONE_COUNT) {
+          newsTrackIdx += NEWS_COUNT;
+          jumped = true;
+        }
+        if (jumped) {
+          const step = getNewsStepPx();
+          setNewsTranslate(newsTrackIdx * step, false);
+          void newsTrack.offsetWidth; // Force reflow cleanly before next animation
+        }
+        updateNewsVisualState();
+      }
+
+      function moveNewsTo(targetIdx, animate) {
+        const step = getNewsStepPx();
+        if (!step) return;
+        newsTrackIdx = targetIdx;
+        if (animate) {
+          isNewsTransitioning = true;
+          setNewsTranslate(newsTrackIdx * step, true);
+          clearTimeout(newsTransitionGuard);
+          newsTransitionGuard = setTimeout(snapNewsIfCloned, 560);
+        } else {
+          isNewsTransitioning = false;
+          setNewsTranslate(newsTrackIdx * step, false);
+        }
+        updateNewsVisualState();
+      }
+
+      function stepNews(delta) {
+        if (isNewsTransitioning) {
+          snapNewsIfCloned();
+        }
+        moveNewsTo(newsTrackIdx + delta, true);
+      }
+
+      function stopNewsAutoplayTimer() {
+        if (newsAutoTimer) {
+          clearInterval(newsAutoTimer);
+          newsAutoTimer = null;
+        }
+      }
+
+      function startNewsAutoplayTimer() {
+        stopNewsAutoplayTimer();
+        if (!newsAutoplayEnabled || isNewsHovering) return;
+        newsAutoTimer = setInterval(() => {
+          stepNews(1);
+        }, 4200);
+      }
+
+      function syncAutoplayBtnUI() {
+        newsAutoplayBtn.classList.toggle('is-playing', newsAutoplayEnabled);
+        newsAutoplayBtn.setAttribute('aria-pressed', String(newsAutoplayEnabled));
+        newsAutoplayIcon.innerHTML = newsAutoplayEnabled ? PAUSE_ICON_SVG : PLAY_ICON_SVG;
+        newsAutoplayLabel.textContent = newsAutoplayEnabled ? 'เลื่อนอัตโนมัติ' : 'หยุดเลื่อนแล้ว';
+      }
+
+      buildNewsCarousel();
+      moveNewsTo(CLONE_COUNT, false);
+      syncAutoplayBtnUI();
+      startNewsAutoplayTimer();
+
+      newsTrack.addEventListener('transitionend', (e) => {
+        if (e.target === newsTrack && e.propertyName === 'transform') {
+          snapNewsIfCloned();
+        }
+      });
+
+      newsPrevBtn.addEventListener('click', () => {
+        stepNews(-1);
+        startNewsAutoplayTimer();
+      });
+
+      newsNextBtn.addEventListener('click', () => {
+        stepNews(1);
+        startNewsAutoplayTimer();
+      });
+
+      newsDotsEl.addEventListener('click', (e) => {
+        const dot = e.target.closest('[data-news-dot]');
+        if (!dot) return;
+        const realTarget = parseInt(dot.getAttribute('data-news-dot'), 10);
+        if (!isNaN(realTarget)) {
+          moveNewsTo(CLONE_COUNT + realTarget, true);
+          startNewsAutoplayTimer();
+        }
+      });
+
+      newsAutoplayBtn.addEventListener('click', () => {
+        newsAutoplayEnabled = !newsAutoplayEnabled;
+        syncAutoplayBtnUI();
+        if (newsAutoplayEnabled) startNewsAutoplayTimer();
+        else stopNewsAutoplayTimer();
+      });
+
+      newsShell.addEventListener('mouseenter', () => {
+        isNewsHovering = true;
+        stopNewsAutoplayTimer();
+      });
+
+      newsShell.addEventListener('mouseleave', () => {
+        isNewsHovering = false;
+        startNewsAutoplayTimer();
+      });
+
+      // Pointer Drag & Touch Swipe Support (1-card step, prevents accidental click when dragging)
+      let isDraggingNews = false;
+      let dragStartX = 0;
+      let dragDeltaX = 0;
+      let suppressNewsClick = false;
+
+      newsViewport.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        if (isNewsTransitioning) snapNewsIfCloned();
+        isDraggingNews = true;
+        dragStartX = e.clientX;
+        dragDeltaX = 0;
+        suppressNewsClick = false;
+        stopNewsAutoplayTimer();
+        newsViewport.classList.add('is-dragging');
+        if (newsViewport.setPointerCapture) {
+          try { newsViewport.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+      });
+
+      newsViewport.addEventListener('pointermove', (e) => {
+        if (!isDraggingNews) return;
+        dragDeltaX = e.clientX - dragStartX;
+        if (Math.abs(dragDeltaX) > 8) suppressNewsClick = true;
+        const basePx = newsTrackIdx * getNewsStepPx();
+        setNewsTranslate(basePx - dragDeltaX, false);
+      });
+
+      function finishNewsDrag(e) {
+        if (!isDraggingNews) return;
+        isDraggingNews = false;
+        newsViewport.classList.remove('is-dragging');
+        if (e && newsViewport.releasePointerCapture) {
+          try { newsViewport.releasePointerCapture(e.pointerId); } catch (err) {}
+        }
+        const threshold = Math.min(70, getNewsStepPx() * 0.18);
+        if (dragDeltaX < -threshold) {
+          moveNewsTo(newsTrackIdx + 1, true);
+        } else if (dragDeltaX > threshold) {
+          moveNewsTo(newsTrackIdx - 1, true);
+        } else {
+          moveNewsTo(newsTrackIdx, true);
+        }
+        dragDeltaX = 0;
+        startNewsAutoplayTimer();
+      }
+
+      newsViewport.addEventListener('pointerup', finishNewsDrag);
+      newsViewport.addEventListener('pointercancel', finishNewsDrag);
+
+      // Keep exact pixel alignment on window resize / font scale change
+      let resizeRaf = null;
+      const realignNews = () => {
+        if (resizeRaf) cancelAnimationFrame(resizeRaf);
+        resizeRaf = requestAnimationFrame(() => {
+          snapNewsIfCloned();
+          moveNewsTo(newsTrackIdx, false);
+        });
+      };
+      window.addEventListener('resize', realignNews);
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(realignNews).observe(newsViewport);
+      }
+
+      /* News Modal Controller */
       const newsModal = document.getElementById('newsModal');
       const closeNewsModal = document.getElementById('closeNewsModal');
       const newsModalImg = document.getElementById('newsModalImg');
@@ -3019,16 +3419,20 @@
       function openNewsModal(idx) {
         const item = newsArticles[idx];
         if (!item) return;
-        newsModalTag.textContent = item.tag;
+        stopNewsAutoplayTimer();
+        newsModalTag.textContent = item.tag + ' · ' + item.date;
         newsModalTitle.textContent = item.title;
         newsModalBody.textContent = item.body;
         newsModalImg.removeAttribute('data-path-retried');
+        newsModalImg.removeAttribute('data-retry-step');
+        if (item.altImg) newsModalImg.setAttribute('data-alt-src', item.altImg);
+        else newsModalImg.removeAttribute('data-alt-src');
         newsModalImg.src = window.__aibaUseParentPath
           ? '../AIBA_UIFIXMA/' + item.img.slice('./AIBA_UIFIXMA/'.length)
           : item.img;
         newsModalImg.alt = item.title;
-        newsModalImg.onerror = function () { handleImgError(this, item.title, '#3b3fa0'); };
-        newsModalPoints.innerHTML = item.points.map((p) => '<li>' + p + '</li>').join('');
+        newsModalImg.onerror = function () { handleImgError(this, item.title, item.accent || '#3b3fa0'); };
+        newsModalPoints.innerHTML = item.points.map((p) => '<li>' + escapeHtml(p) + '</li>').join('');
         newsModal.classList.add('open');
         document.body.style.overflow = 'hidden';
       }
@@ -3036,13 +3440,30 @@
       function closeModal() {
         newsModal.classList.remove('open');
         document.body.style.overflow = '';
+        startNewsAutoplayTimer();
       }
 
-      document.querySelectorAll('[data-news-idx]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          openNewsModal(parseInt(btn.getAttribute('data-news-idx'), 10));
-        });
+      newsTrack.addEventListener('click', (e) => {
+        if (suppressNewsClick) {
+          suppressNewsClick = false;
+          return;
+        }
+        const card = e.target.closest('[data-news-idx]');
+        if (card) {
+          openNewsModal(parseInt(card.getAttribute('data-news-idx'), 10));
+        }
       });
+
+      newsTrack.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const card = e.target.closest('[data-news-idx]');
+          if (card) {
+            e.preventDefault();
+            openNewsModal(parseInt(card.getAttribute('data-news-idx'), 10));
+          }
+        }
+      });
+
       closeNewsModal.addEventListener('click', closeModal);
       newsModal.addEventListener('click', (e) => { if (e.target === newsModal) closeModal(); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && newsModal.classList.contains('open')) closeModal(); });
